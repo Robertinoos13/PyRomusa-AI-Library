@@ -8,8 +8,8 @@ Start training the chatbot so that, once invoked, it can generate human-like tex
 
 |name|description|default value|
 |:---:|:---|:--:|
-|`epochs`|This determines how many times you want the chatbot to see the same training examples so it performs better on them. It also affects the total training time.|`100`|
-|`show_loss_every_x_epochs`|Specify at approximately how many epochs the loss process should be displayed.|`10`|
+|`epochs`|This determines how many times you want the chatbot to see the same training examples so it performs better on them. It also affects the total training time.|`10`|
+|`show_loss_every_x_epochs`|Specify at approximately how many epochs the loss process should be displayed.|`1`|
 |`show_loss_process`|Specifies whether to display (`True`) or not display (`False`) the current loss process, regardless of the `show_loss_every_x_epochs` value.|`True`|
 |`use_gpu_if_is_available`|Specifies whether training is allowed to use your graphics card (`True`) or only the CPU (`False`). If you do not have a dedicated GPU, training will proceed as if this parameter were set to `False`. This affects the total training duration and the hardware load on specific components.|`True`|
 |`learn_rate`|How aggressively should the chatbot modify its parameters after completing an epoch?|`1e-3`|
@@ -62,6 +62,6 @@ print(f"BOT: {bot.reply_at(prompt=input("USER: "))}")
 
 ---
 
-_**last updated for `PyRomusa AI` version:** 0.11.0_
+_**last updated for `PyRomusa AI` version:** 0.11.1_
 
 _(Keep in mind: an older version means this documentation is more likely not to be 100% accurate for the latest available version.)_

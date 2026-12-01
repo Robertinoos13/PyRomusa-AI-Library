@@ -19,12 +19,12 @@ from pyromusa_ai import Chatbot
 
 bot = Chatbot(chatbot_name="My Offline Bot")
 
-# Reset to factory settings (chatbot_name = "My Offline Bot" -> chatbot_name = "")
+# Reset to factory settings (chatbot_name = "My Offline Bot" -> chatbot_name = "Chatbot")
 bot.reset()
 ```
 
 ---
 
-_**last updated for `PyRomusa AI` version:** 0.10.1_
+_**last updated for `PyRomusa AI` version:** 0.11.1_
 
 _(Keep in mind: an older version means this documentation is more likely not to be 100% accurate for the latest available version.)_

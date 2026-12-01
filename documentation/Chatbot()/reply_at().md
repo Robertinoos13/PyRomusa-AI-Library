@@ -23,6 +23,7 @@ Generate a text response based on the training examples the chatbot was trained 
 |`show_debug`|It displays the valuable values, so you know which training examples the chatbot is missing.|`False`|
 |`new_lines_system`|It allows the chatbot to generate a multi-line response.|`True`|
 |`censored_words`|Specify which words the function should not return directly by replacing them with other words. The dictionary key must be the forbidden word, and its value must be the word that will appear in its place.|`{}`|
+|`show_total_time_of_generating_when_ends`|Once the response has been generated, the number of seconds elapsed from the function call until the completion of its process will be displayed in the console. Set it to `True` to activate|`False`|
 
 ## Returns
 
@@ -46,6 +47,6 @@ print(bot.reply_at("Hello chatbot, how are you?"))
 
 ---
 
-_**last updated for `PyRomusa AI` version:** 0.10.1_
+_**last updated for `PyRomusa AI` version:** 0.11.1_
 
 _(Keep in mind: an older version means this documentation is more likely not to be 100% accurate for the latest available version.)_

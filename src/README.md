@@ -1,7 +1,7 @@
-# `PyRomusa AI` — v0.11.0 🤖
+# `PyRomusa AI` — v0.11.1 🤖
 
 - **Version type:** STABLE
-- **Release date:** 2026-10-24
+- **Release date:** 2026-12-01
 
 ---
 
@@ -80,25 +80,27 @@ What makes it different:
 
 ## What's New
 
-- **Docstrings for all available functions:** Now, to find out in an instant what a specific function does and what role each of its parameters plays, you simply need to hover your cursor over that function; you will then see a description of the function along with all the available parameters. _(works on VSCode)_
+- **_|`RealChatbot()` object|_ More optimizers, more options:** For greater flexibility and an increased capacity to experiment, I have added new optimizers from the `PyTorch` ecosystem—specifically, [`RAdam`](https://docs.pytorch.org/docs/2.15/generated/torch.optim.RAdam.html) and [`Adafactor`](https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adafactor.html).
 
-- **_|`RealChatbot()` object|_ Raw text as training example:** Do you want your chatbot to learn how the language you’re training it on works, or perhaps you simply lack question-answer pairs? Well, you can now use the `bot.trainer.start()` function: set the `example_type` parameter to `"raw"` and provide your raw text in the `training_input_example` parameter—it’s as simple as that.
+- **_|`RealChatbot()` object|_ Now, training begins at step 1 instead of step 0:** Since it seemed odd that the training started from step 0, it now begins at step 1, so that the steps are counted correctly.
 
-- **_|`RealChatbot()` object|_ Timer on training loop:** Find out how many seconds your training session lasted by setting the `show_total_time_of_training_when_ends` parameter to `True`. The result will appear when the training session ends.
+- **_|`RealChatbot()` object|_ The default values ​​for the main training parameters have changed:** Previously, in the `bot.trainer.start()` function, the `epochs` parameter was set to 100, and `show_loss_every_x_epochs` was set to 10. Since these values ​​seemed somewhat high for typical training requirements, I lowered them—setting `epochs=10` and `show_loss_every_x_epochs=1`—thereby reducing the need for manual parameter adjustments.
 
-- **_|`RealChatbot()` object|_ Censored words system:** This system has actually been in place within `Chatbot()` for some time now. If you aren't yet familiar with it, its purpose is to replace certain words with others, thereby helping to reduce the use of vulgar language in the responses.
+- **_|`Chatbot()` object|_ Changed the default `chatbot_name` value:** To match the default name in `RealChatbot()`, I changed `ChatBot` -> `Chatbot`.
 
-- **_|`RealChatbot()` object|_ New parameters added (`weight_decay` & `optimizer_type`) in `bot.trainer.start()` function:** For greater flexibility, you can now change the optimizer type _(currently AdamW or Adam)_ for training. The `weight_decay` parameter serves the exact same purpose as it does in PyTorch optimizers.
+- **_|`Chatbot()` object|_ Incorrect values ​​after reset:** When the `bot.reset()` function was called, the chatbot's name and description were an empty string. Now, following a reset, these default values ​​are correctly set.
 
-- **_|`RealChatbot()` object|_ Specified value type for all parameters available on `bot.trainer.start()` function:** Each parameter here should accept only one type of value _(integer, string, float, or boolean)_. To prevent future errors and avoid running code unnecessarily, you can now receive an error before the code executes, allowing you to correct the mistake immediately.
+- **_|`Chatbot()` object|_ Optional timer for response generation + training:** For those who are curious, you can measure the generation/training time directly in seconds by simply changing the value of the `show_total_time_of_generating_when_ends`/`show_total_time_of_training_when_ends` parameter from `False` to `True`.
 
-- **_|`RealChatbot()` object|_ New tokenizer type option, `"semiwords-level"`:** Are you looking for something between a word and a character—a balance between the quality of the responses and the flexibility of generation? Well, this tokenizer groups about 2–3 letters _(on average)_ into a single token.
+- **_|`RealChatbot()` object|_ The ability to see the number of parameters before starting training:** For greater flexibility, you can call the `bot.show_number_of_parameters()` function even without prior training; however, performing the training step beforehand remains important (since the vocabulary acquired during training can cause the number of parameters to increase significantly).
 
-- **_|`RealChatbot()` object|_ A optional feedback system (with y/n) while you are talking to the chatbot:** This system is recommended if you call the `bot.reply_at()` function multiple times during a single execution. It serves to refine the chatbot's final responses based on user preferences by calculating the similarity between the most recently generated response and a list of previously rejected responses. If the similarity exceeds the value defined by the `max_allowed_similarity_procent_with_banned_replies` parameter _(a float representing a percentage)_, the system will attempt to regenerate the response until one with a lower similarity score is produced, subject to a specified maximum number of attempts.
+- **_|`RealChatbot()` object|_ Optional timer when generating a response:** Just as a training timer was added in the previous version, this system is now also available for the `bot.reply_at()` function, enabled via the `show_total_time_of_generating_when_ends` parameter.
 
-- **_|`RealChatbot()` object|_ Clear separation between special tokens and normal tokens:** In case you didn't know, special tokens form an important part of the training text structure, while normal tokens are those entered by the user to help the chatbot converse more naturally. Well, chatbots can now generate special tokens directly and fully; this positively influences the quality of the generated response, making it less likely that the chatbot will say things unrelated to the prompt _(though this also depends on the training examples)_.
+- **_|`RealChatbot()` object|_ Default tokenizer changed:** Previously, the `char-level` tokenizer was the default, but it has been switched to a `semiwords-level` tokenizer. This is because the `char-level` approach requires more training time, greater computational capacity, and a larger number of training examples to learn how to write even a few words with 100% accuracy. Now, with the `semiwords-level` tokenizer, the chatbot will train faster and can learn to produce accurate output using fewer training examples.
 
-- **_|`RealChatbot()` object|_ Removing unnecessary comments from the code:** To keep the source code cleaner, I have removed many unnecessary comments. This does not, in any way, affect the practical use of the framework.
+- **_|`RealChatbot()` object|_ More keywords available for choosing a specific tokenizer type:** Perhaps you are accustomed to writing words in the plural or singular, or maybe you are used to using uppercase, lowercase, or even a mix of both. Well, now, even if you make a tiny—practically negligible—typo, the `tokenizer_type` parameter will still understand you.
+
+- **Specific structure for the information output upon loading a dataset:** For greater clarity—so you know the source of each output—I have added a specific structure (`[DATASET LOADER] ...`) when you attempt to load a dataset using the `bot.prepared_datasets. ...` function.
 
 - **Update to the Romanian language dataset, 'Teacher for PyRomusa AI':** It has been added more training examples to be able to answer more prompts. It is now a better dataset than in the previous version.
 

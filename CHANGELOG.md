@@ -257,3 +257,31 @@ Here you will find all updates maked at PyRomusa AI of all time (STABLE & BETA v
 - ✨ **Update to the Romanian language dataset, 'Teacher for PyRomusa AI':** It has been added more training examples to be able to answer more prompts. It is now a better dataset than in the previous version.
 
 ---
+
+### `v0.11.1 STABLE` (2026/12/01)
+
+- ➕ **_|`RealChatbot()` object|_ More optimizers, more options:** For greater flexibility and an increased capacity to experiment, I have added new optimizers from the `PyTorch` ecosystem—specifically, [`RAdam`](https://docs.pytorch.org/docs/2.15/generated/torch.optim.RAdam.html) and [`Adafactor`](https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adafactor.html).
+
+- 🦠 **_|`RealChatbot()` object|_ Now, training begins at step 1 instead of step 0:** Since it seemed odd that the training started from step 0, it now begins at step 1, so that the steps are counted correctly.
+
+- 🔧 **_|`RealChatbot()` object|_ The default values ​​for the main training parameters have changed:** Previously, in the `bot.trainer.start()` function, the `epochs` parameter was set to 100, and `show_loss_every_x_epochs` was set to 10. Since these values ​​seemed somewhat high for typical training requirements, I lowered them—setting `epochs=10` and `show_loss_every_x_epochs=1`—thereby reducing the need for manual parameter adjustments.
+
+- 🔧 **_|`Chatbot()` object|_ Changed the default `chatbot_name` value:** To match the default name in `RealChatbot()`, I changed `ChatBot` -> `Chatbot`.
+
+- 🦠 **_|`Chatbot()` object|_ Incorrect values ​​after reset:** When the `bot.reset()` function was called, the chatbot's name and description were an empty string. Now, following a reset, these default values ​​are correctly set.
+
+- ➕ **_|`Chatbot()` object|_ Optional timer for response generation + training:** For those who are curious, you can measure the generation/training time directly in seconds by simply changing the value of the `show_total_time_of_generating_when_ends`/`show_total_time_of_training_when_ends` parameter from `False` to `True`.
+
+- ✨ **_|`RealChatbot()` object|_ The ability to see the number of parameters before starting training:** For greater flexibility, you can call the `bot.show_number_of_parameters()` function even without prior training; however, performing the training step beforehand remains important (since the vocabulary acquired during training can cause the number of parameters to increase significantly).
+
+- ➕ **_|`RealChatbot()` object|_ Optional timer when generating a response:** Just as a training timer was added in the previous version, this system is now also available for the `bot.reply_at()` function, enabled via the `show_total_time_of_generating_when_ends` parameter.
+
+- 🔧 **_|`RealChatbot()` object|_ Default tokenizer changed:** Previously, the `char-level` tokenizer was the default, but it has been switched to a `semiwords-level` tokenizer. This is because the `char-level` approach requires more training time, greater computational capacity, and a larger number of training examples to learn how to write even a few words with 100% accuracy. Now, with the `semiwords-level` tokenizer, the chatbot will train faster and can learn to produce accurate output using fewer training examples.
+
+- 🔧 **_|`RealChatbot()` object|_ More keywords available for choosing a specific tokenizer type:** Perhaps you are accustomed to writing words in the plural or singular, or maybe you are used to using uppercase, lowercase, or even a mix of both. Well, now, even if you make a tiny—practically negligible—typo, the `tokenizer_type` parameter will still understand you.
+
+- ✨ **Specific structure for the information output upon loading a dataset:** For greater clarity—so you know the source of each output—I have added a specific structure (`[DATASET LOADER] ...`) when you attempt to load a dataset using the `bot.prepared_datasets. ...` function.
+
+- ✨ **Update to the Romanian language dataset, 'Teacher for PyRomusa AI':** It has been added more training examples to be able to answer more prompts. It is now a better dataset than in the previous version.
+
+---

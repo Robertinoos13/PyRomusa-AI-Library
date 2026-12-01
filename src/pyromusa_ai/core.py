@@ -21,7 +21,7 @@ import difflib
 
 # Începutul real al librăriei începe de aici
 class Chatbot:
-    def __init__(self, total_vocabulary=None, training_dataset=None, tokens=None, chatbot_name="ChatBot", chatbot_description="This chatbot does not yet have a description."):
+    def __init__(self, total_vocabulary=None, training_dataset=None, tokens=None, chatbot_name="Chatbot", chatbot_description="This chatbot does not yet have a description."):
         """
         Initializes the Chatbot instance with vocabulary, training dataset, tokens, and metadata.
 
@@ -29,7 +29,7 @@ class Chatbot:
             total_vocabulary (dict, optional): Dictionary mapping words to unique integer tokens.
             training_dataset (list, optional): List of training samples.
             tokens (list, optional): List of all token IDs.
-            chatbot_name (str, optional): The name of the chatbot. Defaults to "ChatBot".
+            chatbot_name (str, optional): The name of the chatbot. Defaults to "Chatbot".
             chatbot_description (str, optional): A brief description of the chatbot.
         """
 
@@ -384,17 +384,12 @@ class Chatbot:
 
                     try:
                         from .Datasets import Default_English_Dataset_LOW_END
-
                         Default_English_Dataset_LOW_END.load_dataset(self.parent.parent)
-
-                        print("INFO: Dataset 'Default English Dataset: LOW-END' loaded successfully.")
-                    
-                    except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'Default English Dataset: LOW-END' module. Reason: {e}")
+                        print("[DATASET LOADER] INFO: Dataset 'Default English Dataset: LOW-END' loaded successfully.")                    
+                    except ImportError as e:                       
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default English Dataset: LOW-END' module. Reason: {e}")
                     except Exception as e:
-
-                        print(f"ERROR: An error occurred while loading 'Default English Dataset: LOW-END' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default English Dataset: LOW-END' dataset: {e}")
 
                 # Dataset 2
                 # NAME: --- Default English Dataset: MID-RANGE ---
@@ -404,17 +399,12 @@ class Chatbot:
 
                     try:
                         from .Datasets import Default_English_Dataset_MID_RANGE
-
                         Default_English_Dataset_MID_RANGE.load_dataset(self.parent.parent)
-
-                        print("INFO: Dataset 'Default English Dataset: MID-RANGE' loaded successfully.")
-                    
-                    except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'Default English Dataset: MID-RANGE' module. Reason: {e}")
+                        print("[DATASET LOADER] INFO: Dataset 'Default English Dataset: MID-RANGE' loaded successfully.")                    
+                    except ImportError as e:                        
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default English Dataset: MID-RANGE' module. Reason: {e}")
                     except Exception as e:
-
-                        print(f"ERROR: An error occurred while loading 'Default English Dataset: MID-RANGE' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default English Dataset: MID-RANGE' dataset: {e}")
 
                 # Dataset 3
                 # NAME: --- Default English Dataset: HIGH-END ---
@@ -424,17 +414,12 @@ class Chatbot:
 
                     try:
                         from .Datasets import Default_English_Dataset_HIGH_END
-
                         Default_English_Dataset_HIGH_END.load_dataset(self.parent.parent)
-
-                        print("INFO: Dataset 'Default English Dataset: HIGH-END' loaded successfully.")
-                    
-                    except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'Default English Dataset: HIGH-END' module. Reason: {e}")
+                        print("[DATASET LOADER] INFO: Dataset 'Default English Dataset: HIGH-END' loaded successfully.")                    
+                    except ImportError as e:                
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default English Dataset: HIGH-END' module. Reason: {e}")
                     except Exception as e:
-
-                        print(f"ERROR: An error occurred while loading 'Default English Dataset: HIGH-END' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default English Dataset: HIGH-END' dataset: {e}")
 
         class Romanian:
             def __init__(self, parent):
@@ -460,18 +445,13 @@ class Chatbot:
                 if dataset_name.lower() in ["low", "low end", "low-end", 'low-dataset', 'low dataset']:
                     
                     try:
-                        from .Datasets import Default_Romanian_Dataset_LOW_END
-                        
-                        Default_Romanian_Dataset_LOW_END.load_dataset(self.parent.parent)
-                        
-                        print("INFO: Dataset 'Default Romanian Dataset: LOW-END' loaded successfully.")
-                    
-                    except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'Default Romanian Dataset: LOW-END' module. Reason: {e}")
+                        from .Datasets import Default_Romanian_Dataset_LOW_END                       
+                        Default_Romanian_Dataset_LOW_END.load_dataset(self.parent.parent)                       
+                        print("[DATASET LOADER] INFO: Dataset 'Default Romanian Dataset: LOW-END' loaded successfully.")                    
+                    except ImportError as e:                        
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default Romanian Dataset: LOW-END' module. Reason: {e}")
                     except Exception as e:
-
-                        print(f"ERROR: An error occurred while loading 'Default Romanian Dataset: LOW-END' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default Romanian Dataset: LOW-END' dataset: {e}")
 
                 # Dataset 2:
                 # NAME: --- Default Romanian Dataset: MID-RANGE ---
@@ -481,17 +461,12 @@ class Chatbot:
                     
                     try:
                         from .Datasets import Default_Romanian_Dataset_MID_RANGE
-
                         Default_Romanian_Dataset_MID_RANGE.load_dataset(self.parent.parent)
-
-                        print("INFO: Dataset 'Default Romanian Dataset: MID-RANGE' loaded successfully.")
-                    
-                    except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'Default Romanian Dataset: MID-RANGE' module. Reason: {e}")
-                    except Exception as e:
-                        
-                        print(f"ERROR: An error occurred while loading 'Default Romanian Dataset: MID-RANGE' dataset: {e}")
+                        print("[DATASET LOADER] INFO: Dataset 'Default Romanian Dataset: MID-RANGE' loaded successfully.")                    
+                    except ImportError as e:    
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default Romanian Dataset: MID-RANGE' module. Reason: {e}")
+                    except Exception as e:                        
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default Romanian Dataset: MID-RANGE' dataset: {e}")
 
                 # Dataset 3:
                 # NAME: --- Default Romanian Dataset: HIGH-END ---
@@ -501,17 +476,12 @@ class Chatbot:
                     
                     try:
                         from .Datasets import Default_Romanian_Dataset_HIGH_END
-
                         Default_Romanian_Dataset_HIGH_END.load_dataset(self.parent.parent)
-
-                        print("INFO: Dataset 'Default Romanian Dataset: HIGH-END' loaded successfully.")
-                    
-                    except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'Default Romanian Dataset: HIGH-END' module. Reason: {e}")
-                    except Exception as e:
-                        
-                        print(f"ERROR: An error occurred while loading 'Default Romanian Dataset: HIGH-END' dataset: {e}")
+                        print("[DATASET LOADER] INFO: Dataset 'Default Romanian Dataset: HIGH-END' loaded successfully.")                   
+                    except ImportError as e:           
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default Romanian Dataset: HIGH-END' module. Reason: {e}")
+                    except Exception as e:  
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default Romanian Dataset: HIGH-END' dataset: {e}")
 
 
                 # Dataset 4
@@ -522,17 +492,12 @@ class Chatbot:
 
                     try:
                         from .Datasets import High_Quality_Very_Low_Quantity_Romanian_Dataset
-
                         High_Quality_Very_Low_Quantity_Romanian_Dataset.load_dataset(self.parent.parent)
-
-                        print("INFO: Dataset 'High Quality, Very Low Quantity Romanian Dataset' loaded successfully.")
-                    
+                        print("[DATASET LOADER] INFO: Dataset 'High Quality, Very Low Quantity Romanian Dataset' loaded successfully.")
                     except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'High Quality, Very Low Quantity Romanian Dataset' module. Reason: {e}")
-                    except Exception as e:
-                        
-                        print(f"ERROR: An error occurred while loading 'High Quality, Very Low Quantity Romanian Dataset' dataset: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'High Quality, Very Low Quantity Romanian Dataset' module. Reason: {e}")
+                    except Exception as e:  
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'High Quality, Very Low Quantity Romanian Dataset' dataset: {e}")
 
 
                 # Dataset 5
@@ -543,38 +508,26 @@ class Chatbot:
                     
                     try:
                         from .Datasets import High_Quality_Low_Quantity_Romanian_Dataset
-
                         High_Quality_Low_Quantity_Romanian_Dataset.load_dataset(self.parent.parent)
-
-                        print("INFO: Dataset 'High Quality, Low Quantity Romanian Dataset' loaded successfully.")
-                    
+                        print("[DATASET LOADER] INFO: Dataset 'High Quality, Low Quantity Romanian Dataset' loaded successfully.")
                     except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'High Quality, Low Quantity Romanian Dataset' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'High Quality, Low Quantity Romanian Dataset' module. Reason: {e}")
                     except Exception as e:
-                        
-                        print(f"ERROR: An error occurred while loading 'High Quality, Low Quantity Romanian Dataset' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'High Quality, Low Quantity Romanian Dataset' dataset: {e}")
 
                 
                 # Dataset 6
                 # NAME: --- Teacher for PyRomusa AI ---
-                # TOTAL NUMBER OF EXAMPLES: aprox. 110
-                # TOTAL VOCABULARY: aprox. 397 elements (words)
                 if dataset_name.lower() in ('teacher', 'pyromusa ai tutorial', 'pyromusa ai teacher', 'pyromusa-ai-teacher', 'pyromusa-ai-tutorial'):
 
                     try:
                         from .Datasets import Teacher_for_PyRomusa_AI
-                        
                         Teacher_for_PyRomusa_AI.load_dataset(self.parent.parent)
-
-                        print("INFO: Dataset 'Teacher for PyRomusa AI' loaded successfully.")
-                    
-                    except ImportError as e:
-                        
-                        print(f"MINOR ERROR: Could not import dataset 'Teacher for PyRomusa AI' module. Reason: {e}")
-                    except Exception as e:
-                        
-                        print(f"ERROR: An error occurred while loading 'Teacher for PyRomusa AI' dataset: {e}")
+                        print("[DATASET LOADER] INFO: Dataset 'Teacher for PyRomusa AI' loaded successfully.")
+                    except ImportError as e:   
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Teacher for PyRomusa AI' module. Reason: {e}")
+                    except Exception as e:                       
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Teacher for PyRomusa AI' dataset: {e}")
 
     class Train:    
         def __init__(self, parent):
@@ -612,15 +565,20 @@ class Chatbot:
             """
             return print(self.parent.training_dataset)
 
-        def start(self):
+        def start(self, show_total_time_of_training_when_ends: bool=False):
             """
             Processes training data, builds the vocabulary, translates text examples into token IDs, and computes input-to-output word mappings.
+
+            Args:
+                show_total_time_of_training_when_ends (bool, optional): Displays the total number of seconds spent training the chatbot. Defaults to False.
 
             Returns:
                 tuple: Total vocabulary dictionary and list of tokens.
             """
             # 1. Transformăm toate cuvintele găsite în exemplele input-output în tokene numerice + le adăugăm la vocabularul chatbot-ului (fiecare număr ce cuvânt înseamnă)
             # Normalizăm intrările: susținem atât vechiul format (tuple/list), cât și dict-urile noi
+            timer_start = time.perf_counter()
+
             for sample in self.parent.training_dataset:
                 if isinstance(sample, dict):
                     fields = [sample.get('input', ''), sample.get('output', ''), sample.get('if_last_input', ''), sample.get('if_last_output', '')]
@@ -723,6 +681,11 @@ class Chatbot:
             self.parent.input_word_to_output_words = input_word_to_output_words
             self.parent.input_word_id_to_output_ids = input_word_id_to_output_ids
             self.parent.id_to_word = id_to_word
+
+            if show_total_time_of_training_when_ends == True:
+                timer_end = time.perf_counter()
+                total_training_seconds = timer_end - timer_start
+                print(f"[TIMER] Training completed successfully. The process took {total_training_seconds:.3f} seconds.")
 
             return self.parent.total_vocabulary, self.parent.tokens
         
@@ -962,8 +925,8 @@ class Chatbot:
         self.total_vocabulary = {}
         self.training_dataset = []
         self.tokens = []
-        self.chatbot_name = ""
-        self.chatbot_description = ""
+        self.chatbot_name = "Chatbot"
+        self.chatbot_description = "This chatbot does not yet have a description."
 
         self.translated_input_and_output_examples = []
         self.last_user_prompt = ""
@@ -1095,7 +1058,8 @@ class Chatbot:
             allow_long_text_thinking=True,
             show_debug=False,
             new_lines_system: bool = True,
-            censored_words: dict = {}):
+            censored_words: dict = {},
+            show_total_time_of_generating_when_ends: bool = False):
         """
         Generates a reply from the chatbot based on a user prompt using a specified engine.
 
@@ -1115,6 +1079,7 @@ class Chatbot:
             show_debug (bool, optional): Print debug logs. Defaults to False.
             new_lines_system (bool, optional): Preserve system newlines. Defaults to True.
             censored_words (dict, optional): Dictionary of words to censor.
+            show_total_time_of_generating_when_ends (bool, optional): Displays the total number of seconds spent generating a response. Defaults to False.
 
         Returns:
             str: The generated chatbot response.
@@ -1218,6 +1183,8 @@ class Chatbot:
             print("---\n")
             print("[START DEBUG] \n\n")
 
+        timer_start = time.perf_counter()
+
         if engine_name.lower() == "stable":
             
             from .Reply_Engines import stable
@@ -1241,6 +1208,9 @@ class Chatbot:
                 result = self._decode_new_lines(result, new_lines_system=new_lines_system)
                 result = self._apply_censored_words(result, censored_words=censored_words)
                 self._remember_conversation_turn(prompt, result, with_memory=with_memory)
+                if show_total_time_of_generating_when_ends == True:
+                    timer_end = time.perf_counter()
+                    print(f"[TIMER] Response generated successfully. The generation process took {timer_end - timer_start:.3f} seconds")
                 return result
             
             except Exception as e:
@@ -1269,6 +1239,9 @@ class Chatbot:
                 result = self._decode_new_lines(result, new_lines_system=new_lines_system)
                 result = self._apply_censored_words(result, censored_words=censored_words)
                 self._remember_conversation_turn(prompt, result, with_memory=with_memory)
+                if show_total_time_of_generating_when_ends == True:
+                    timer_end = time.perf_counter()
+                    print(f"[TIMER] Response generated successfully. The generation process took {timer_end - timer_start:.3f} seconds")
                 return result
             
             except Exception as e:
@@ -1296,6 +1269,9 @@ class Chatbot:
                 result = self._decode_new_lines(result, new_lines_system=new_lines_system)
                 result = self._apply_censored_words(result, censored_words=censored_words)
                 self._remember_conversation_turn(prompt, result, with_memory=with_memory)
+                if show_total_time_of_generating_when_ends == True:
+                    timer_end = time.perf_counter()
+                    print(f"[TIMER] Response generated successfully. The generation process took {timer_end - timer_start:.3f} seconds")
                 return result
             
             except Exception as e:
@@ -1323,6 +1299,9 @@ class Chatbot:
                 result = self._decode_new_lines(result, new_lines_system=new_lines_system)
                 result = self._apply_censored_words(result, censored_words=censored_words)
                 self._remember_conversation_turn(prompt, result, with_memory=with_memory)
+                if show_total_time_of_generating_when_ends == True:
+                    timer_end = time.perf_counter()
+                    print(f"[TIMER] Response generated successfully. The generation process took {timer_end - timer_start:.3f} seconds")
                 return result
             
             except Exception as e:
@@ -1350,13 +1329,16 @@ class Chatbot:
                 result = self._decode_new_lines(result, new_lines_system=new_lines_system)
                 result = self._apply_censored_words(result, censored_words=censored_words)
                 self._remember_conversation_turn(prompt, result, with_memory=with_memory)
+                if show_total_time_of_generating_when_ends == True:
+                    timer_end = time.perf_counter()
+                    print(f"[TIMER] Response generated successfully. The generation process took {timer_end - timer_start:.3f} seconds")
                 return result
             
             except Exception as e:
                 raise("An error occurred: {e}")
 
 
-    def reply_with_audio(self, prompt, engine_name="modern", sensitivity: int = 1, with_memory: bool = True, max_inflenced_memory: int = 3, fallback_language="english", fallback_empty_string_message="", fallback_no_understanded_message="", fallback_not_sure_message="", temperature: float = 0.0, show_thinking=False, allow_long_text_thinking=True, show_debug=False, new_lines_system: bool = True, censored_words: dict = {},
+    def reply_with_audio(self, prompt, engine_name="modern", sensitivity: int = 1, with_memory: bool = True, max_inflenced_memory: int = 3, fallback_language="english", fallback_empty_string_message="", fallback_no_understanded_message="", fallback_not_sure_message="", temperature: float = 0.0, show_thinking=False, allow_long_text_thinking=True, show_debug=False, new_lines_system: bool = True, censored_words: dict = {}, show_total_time_of_generating_when_ends: bool = False,
                          audio_engine="gTTS", audio_language='en', elevenlabs_voice_id="21m00Tcm4TlvDq8ikWAM", elevenlabs_api_key="", elevenlabs_model_id="eleven_multilingual_v2"):
         """
         Generates a text reply and converts it to speech using external audio synthesis engines.
@@ -1392,6 +1374,7 @@ class Chatbot:
             allow_long_text_thinking=allow_long_text_thinking,
             show_debug=show_debug,
             censored_words=censored_words,
+            show_total_time_of_generating_when_ends=show_total_time_of_generating_when_ends
         )
 
         speak(
@@ -1424,7 +1407,7 @@ class RealChatbot:
         max_len: int = 512,
         dropout: float = 0.1,
         block_size: int = 64,
-        tokenizer_type: str = "char-level"
+        tokenizer_type: str = "semiwords-level"
     ):
         """
         Initializes the RealChatbot PyTorch transformer model with specified architecture hyperparameters.
@@ -1438,7 +1421,7 @@ class RealChatbot:
             max_len (int, optional): Maximum sequence length. Defaults to 512.
             dropout (float, optional): Dropout probability. Defaults to 0.1.
             block_size (int, optional): Context block size. Defaults to 64.
-            tokenizer_type (str, optional): Tokenizer type ('char-level', 'word-level', or 'semiwords-level'). Defaults to "char-level".
+            tokenizer_type (str, optional): Tokenizer type ('char-level', 'word-level', or 'semiwords-level'). Defaults to "semiwords-level".
 
         Raises:
             ImportError: If PyTorch is not installed.
@@ -1532,14 +1515,15 @@ class RealChatbot:
             if part in self.SPECIAL_TOKENS:
                 tokens.append(part)
             else:
-                if self.tokenizer_type == "word-level":
+                if self.tokenizer_type.lower() in ("word-level", "words-level", "w", "word-tokenizer"):
                     tokens.extend(re.findall(r"\w+|[^\w\s]|\s+", part, flags=re.UNICODE))
-                elif self.tokenizer_type == "semiwords-level":
+                elif self.tokenizer_type.lower() in ("char-level", "chars-level", "c", "char-tokenizer"):
+                    tokens.extend(list(part))
+                else:
+                    # Fallback implicit pe semiwords-level
                     # Tokenizer inteligent bazat pe regex pentru sub-cuvinte (semiwords)
                     tokens.extend(re.findall(r"[a-zA-ZșțăîâȘȚĂÎÂ0-9]{1,3}|\w+|[^\w\s]|\s+", part, flags=re.UNICODE))
-                else:
-                    # Fallback implicit pe char-level
-                    tokens.extend(list(part))
+                
         return tokens
     
     def _build_multi_head_attention_class(self):
@@ -1787,7 +1771,8 @@ class RealChatbot:
         censored_words: dict = {},
         feedback_mode: bool = False,
         max_allowed_similarity_procent_with_banned_replies: float = 0.8,
-        max_attempts_to_regenerate_in_feedback_mode: int = 3
+        max_attempts_to_regenerate_in_feedback_mode: int = 3,
+        show_total_time_of_generating_when_ends: bool = False
     ):
         """
         Generates a response from the trained transformer model given a prompt, 
@@ -1802,13 +1787,16 @@ class RealChatbot:
             feedback_mode (bool, optional): Enables interactive y/n feedback loop. Defaults to False.
             max_allowed_similarity_procent_with_banned_replies (float, optional): Max similarity threshold with banned replies. Defaults to 0.8.
             max_attempts_to_regenerate_in_feedback_mode (int, optional): Max regeneration attempts in feedback mode. Defaults to 3.
-            
+            show_total_time_of_generating_when_ends (bool, optional): Displays the total number of seconds spent generating a response. Does not work if feedback_mode=True. Defaults to False.
+
         Returns:
             str: The generated response text.
         """
         if not hasattr(self, 'LLMModel') or self.LLMModel is None:
             print("WARNING: The model has not been trained yet. Run 'bot.trainer.start()' first.")
             return ""
+
+        timer_start = time.perf_counter()
 
         self.LLMModel.eval()
         self.last_used_datetime = datetime.now().strftime("%Y/%m/%d")
@@ -1850,6 +1838,10 @@ class RealChatbot:
                     # Adăugăm răspunsul respins în lista locală
                     self.banned_replies_by_the_user.append(output_text)
             else:
+                if show_total_time_of_generating_when_ends == True:
+                    timer_end = time.perf_counter()
+                    print(f"[TIMER] Response generated successfully. The generation process took {timer_end - timer_start:.3f} seconds")
+                
                 return output_text
 
         # Dacă s-au epuizat toate încercările fără ca utilizatorul să aleagă 'y' sau dacă s-au respins toate cu 'n':
@@ -1875,23 +1867,37 @@ class RealChatbot:
 
     def show_number_of_parameters(self, with_print: bool=True):
         """
-        Calculates and prints or returns the total number of trainable parameters in the LLM model.
+        Calculates and prints or returns the total number of parameters in the LLM model.
+        If the model hasn't been built/trained yet, builds a temporary model with current
+        architecture settings to estimate the parameter count without requiring `trainer.start()`.
+
+        (Calling the `trainer.start()` function remains important, because after training, 
+        the number of parameters changes due to modifications to the existing vocabulary—with the total number of parameters generally increasing.)
 
         Args:
             with_print (bool, optional): Whether to print to console. Defaults to True.
 
         Returns:
-            int or str: Parameter count if with_print is False, or empty string if untrained.
+            int or str: Parameter count if with_print is False, else string.
         """
-        if not hasattr(self, 'LLMModel') or self.LLMModel is None:
-            print("WARNING: The model has not been trained yet. Run 'bot.trainer.start()' first.")
-            return ""
+        if hasattr(self, "LLMModel") and self.LLMModel is not None:
+            model = self.LLMModel
         else:
-            num_parameters = sum(p.numel() for p in self.LLMModel.parameters())
-            if with_print:
-                print(num_parameters)
-            else:
-                return num_parameters
+            model = self._build_llm_model_class()(
+                vocab_size=self.vocabulary_size,
+                d_model=self.d_model,
+                num_heads=self.num_heads,
+                num_layers=self.num_layers,
+                max_len=self.max_len,
+                dropout=self.dropout,
+            )
+
+        num_parameters = sum(p.numel() for p in model.parameters())
+        if with_print:
+            print(num_parameters)
+        else:
+            return num_parameters
+        
 
     def show_current_training_text(self, with_print: bool=True):
         """
@@ -2161,8 +2167,8 @@ class RealChatbot:
 
         def start(
             self, 
-            epochs: int=100, 
-            show_loss_every_x_epochs: int=10, 
+            epochs: int=10, 
+            show_loss_every_x_epochs: int=1, 
             show_loss_process: bool=True, 
             use_gpu_if_is_available: bool=True, 
             learn_rate: float=1e-3, 
@@ -2183,8 +2189,8 @@ class RealChatbot:
             Executes the training loop, updating vocabulary, building tensors, optimizing weights, and applying learning rate decay.
 
             Args:
-                epochs (int, optional): Number of training epochs. Defaults to 100.
-                show_loss_every_x_epochs (int, optional): Frequency of printing training loss. Defaults to 10.
+                epochs (int, optional): Number of training epochs. Defaults to 10.
+                show_loss_every_x_epochs (int, optional): Frequency of printing training loss. Defaults to 1.
                 show_loss_process (bool, optional): Whether to display loss progress. Defaults to True.
                 use_gpu_if_is_available (bool, optional): Whether to utilize CUDA GPU if available. Defaults to True.
                 learn_rate (float, optional): Initial learning rate. Defaults to 1e-3.
@@ -2199,7 +2205,7 @@ class RealChatbot:
                 show_suplimentary_info_in_console (bool, optional): Print supplementary info logs. Defaults to False.
                 show_total_time_of_training_when_ends (bool, optional): Shows total training time in seconds. Defaults to False.
                 weight_decay (float, optional): Weight decay coefficient. Defaults to 0.0.
-                optimizer_type (str, optional): Optimizer type ('adamw' or 'adam'). Defaults to "adamw".
+                optimizer_type (str, optional): Optimizer type ('adamw', 'adam', 'radam' or 'adafactor'). Defaults to "adamw".
             """
             is_pretrained = hasattr(self.parent, 'LLMModel') and self.parent.LLMModel is not None and len(self.parent.char_to_index) > 0
             
@@ -2294,10 +2300,14 @@ class RealChatbot:
                     param.requires_grad = True
                 optimizer_params = self.parent.LLMModel.parameters()
 
-            if optimizer_type == "adamw":
+            if optimizer_type.lower() == "adamw":
                 optimizer = self.parent.torch.optim.AdamW(optimizer_params, lr=learn_rate, weight_decay=weight_decay)
-            elif optimizer_type == "adam":
+            elif optimizer_type.lower() == "adam":
                 optimizer = self.parent.torch.optim.Adam(optimizer_params, lr=learn_rate, weight_decay=weight_decay)
+            elif optimizer_type.lower() == "radam":
+                optimizer = self.parent.torch.optim.RAdam(optimizer_params, lr=learn_rate, weight_decay=weight_decay)
+            elif optimizer_type.lower() == "adafactor":
+                optimizer = self.parent.torch.optim.Adafactor(optimizer_params, lr=learn_rate, weight_decay=weight_decay)
                 
             scheduler = self.parent.torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=min_learn_rate)
             timer_start = time.perf_counter()
@@ -2329,7 +2339,7 @@ class RealChatbot:
                 if show_loss_process and step % show_loss_every_x_epochs == 0:
                     avg_loss = total_loss / num_batches if num_batches > 0 else 0
                     self.parent.final_loss = avg_loss
-                    print(f"Step {step:4d} | Average Loss: {avg_loss:.4f}")
+                    print(f"Step {step + 1} | Average Loss: {avg_loss:.4f}")
 
                 if ask_to_stop_every_x_epochs > 0 and step % ask_to_stop_every_x_epochs == 0:
                     user_answer = input("Do you want to continue training the chatbot? (y/n): ")
@@ -2377,31 +2387,31 @@ class RealChatbot:
                     try:
                         from .Datasets import Default_English_Dataset_LOW_END
                         Default_English_Dataset_LOW_END.load_dataset(self.parent.parent)
-                        print("INFO: Dataset 'Default English Dataset: LOW-END' loaded successfully.")
+                        print("[DATASET LOADER] INFO: Dataset 'Default English Dataset: LOW-END' loaded successfully.")
                     except ImportError as e:
-                        print(f"MINOR ERROR: Could not import dataset 'Default English Dataset: LOW-END' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default English Dataset: LOW-END' module. Reason: {e}")
                     except Exception as e:
-                        print(f"ERROR: An error occurred while loading 'Default English Dataset: LOW-END' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default English Dataset: LOW-END' dataset: {e}")
 
                 if dataset_name.lower() in ("mid", "mid-range-dataset", "mid-range", "mid-dataset", "mid dataset"):
                     try:
                         from .Datasets import Default_English_Dataset_MID_RANGE
                         Default_English_Dataset_MID_RANGE.load_dataset(self.parent.parent)
-                        print("INFO: Dataset 'Default English Dataset: MID-RANGE' loaded successfully.")
+                        print("[DATASET LOADER] INFO: Dataset 'Default English Dataset: MID-RANGE' loaded successfully.")
                     except ImportError as e:
-                        print(f"MINOR ERROR: Could not import dataset 'Default English Dataset: MID-RANGE' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default English Dataset: MID-RANGE' module. Reason: {e}")
                     except Exception as e:
-                        print(f"ERROR: An error occurred while loading 'Default English Dataset: MID-RANGE' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default English Dataset: MID-RANGE' dataset: {e}")
 
                 if dataset_name.lower() in ("high", "high-end-dataset", "high-end", "high-dataset", "high dataset"):
                     try:
                         from .Datasets import Default_English_Dataset_HIGH_END
                         Default_English_Dataset_HIGH_END.load_dataset(self.parent.parent)
-                        print("INFO: Dataset 'Default English Dataset: HIGH-END' loaded successfully.")
+                        print("[DATASET LOADER] INFO: Dataset 'Default English Dataset: HIGH-END' loaded successfully.")
                     except ImportError as e:
-                        print(f"MINOR ERROR: Could not import dataset 'Default English Dataset: HIGH-END' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default English Dataset: HIGH-END' module. Reason: {e}")
                     except Exception as e:
-                        print(f"ERROR: An error occurred while loading 'Default English Dataset: HIGH-END' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default English Dataset: HIGH-END' dataset: {e}")
 
         class Romanian:
             def __init__(self, parent):
@@ -2424,59 +2434,59 @@ class RealChatbot:
                     try:
                         from .Datasets import Default_Romanian_Dataset_LOW_END
                         Default_Romanian_Dataset_LOW_END.load_dataset(self.parent.parent) 
-                        print("INFO: Dataset 'Default Romanian Dataset: LOW-END' loaded successfully.")
+                        print("[DATASET LOADER] INFO: Dataset 'Default Romanian Dataset: LOW-END' loaded successfully.")
                     except ImportError as e:
-                        print(f"MINOR ERROR: Could not import dataset 'Default Romanian Dataset: LOW-END' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default Romanian Dataset: LOW-END' module. Reason: {e}")
                     except Exception as e:
-                        print(f"ERROR: An error occurred while loading 'Default Romanian Dataset: LOW-END' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default Romanian Dataset: LOW-END' dataset: {e}")
 
                 if dataset_name.lower() in ['mid', 'mid-range', 'mid range', 'mid-dataset', 'mid dataset']:
                     try:
                         from .Datasets import Default_Romanian_Dataset_MID_RANGE
                         Default_Romanian_Dataset_MID_RANGE.load_dataset(self.parent.parent)
-                        print("INFO: Dataset 'Default Romanian Dataset: MID-RANGE' loaded successfully.")
+                        print("[DATASET LOADER] INFO: Dataset 'Default Romanian Dataset: MID-RANGE' loaded successfully.")
                     except ImportError as e:
-                        print(f"MINOR ERROR: Could not import dataset 'Default Romanian Dataset: MID-RANGE' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default Romanian Dataset: MID-RANGE' module. Reason: {e}")
                     except Exception as e:
-                        print(f"ERROR: An error occurred while loading 'Default Romanian Dataset: MID-RANGE' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default Romanian Dataset: MID-RANGE' dataset: {e}")
 
                 if dataset_name.lower() in ('high', 'high-end', 'high end', 'high-dataset', 'high dataset'):
                     try:
                         from .Datasets import Default_Romanian_Dataset_HIGH_END
                         Default_Romanian_Dataset_HIGH_END.load_dataset(self.parent.parent)
-                        print("INFO: Dataset 'Default Romanian Dataset: HIGH-END' loaded successfully.")                    
+                        print("[DATASET LOADER] INFO: Dataset 'Default Romanian Dataset: HIGH-END' loaded successfully.")                    
                     except ImportError as e:                        
-                        print(f"MINOR ERROR: Could not import dataset 'Default Romanian Dataset: HIGH-END' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Default Romanian Dataset: HIGH-END' module. Reason: {e}")
                     except Exception as e:                        
-                        print(f"ERROR: An error occurred while loading 'Default Romanian Dataset: HIGH-END' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Default Romanian Dataset: HIGH-END' dataset: {e}")
 
                 if dataset_name.lower() in ('high quality very low quantity', 'high-quality-very-low-quantity', 'high quality 1', 'high-quality-1'):
                     try:
                         from .Datasets import High_Quality_Very_Low_Quantity_Romanian_Dataset
                         High_Quality_Very_Low_Quantity_Romanian_Dataset.load_dataset(self.parent.parent)
-                        print("INFO: Dataset 'High Quality, Very Low Quantity Romanian Dataset' loaded successfully.")
+                        print("[DATASET LOADER] INFO: Dataset 'High Quality, Very Low Quantity Romanian Dataset' loaded successfully.")
                     except ImportError as e:
-                        print(f"MINOR ERROR: Could not import dataset 'High Quality, Very Low Quantity Romanian Dataset' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'High Quality, Very Low Quantity Romanian Dataset' module. Reason: {e}")
                     except Exception as e:
-                        print(f"ERROR: An error occurred while loading 'High Quality, Very Low Quantity Romanian Dataset' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'High Quality, Very Low Quantity Romanian Dataset' dataset: {e}")
 
                 if dataset_name.lower() in ('high quality low quantity', 'high-quality-low-quantity', 'high quality 2', 'high-quality-2'):
                     try:
                         from .Datasets import High_Quality_Low_Quantity_Romanian_Dataset
                         High_Quality_Low_Quantity_Romanian_Dataset.load_dataset(self.parent.parent)
-                        print("INFO: Dataset 'High Quality, Low Quantity Romanian Dataset' loaded successfully.")                    
+                        print("[DATASET LOADER] INFO: Dataset 'High Quality, Low Quantity Romanian Dataset' loaded successfully.")                    
                     except ImportError as e:                        
-                        print(f"MINOR ERROR: Could not import dataset 'High Quality, Low Quantity Romanian Dataset' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'High Quality, Low Quantity Romanian Dataset' module. Reason: {e}")
                     except Exception as e:                        
-                        print(f"ERROR: An error occurred while loading 'High Quality, Low Quantity Romanian Dataset' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'High Quality, Low Quantity Romanian Dataset' dataset: {e}")
 
 
                 if dataset_name.lower() in ('teacher', 'pyromusa ai tutorial', 'pyromusa ai teacher', 'pyromusa-ai-teacher', 'pyromusa-ai-tutorial'):
                     try:
                         from .Datasets import Teacher_for_PyRomusa_AI
                         Teacher_for_PyRomusa_AI.load_dataset(self.parent.parent)
-                        print("INFO: Dataset 'Teacher for PyRomusa AI' loaded successfully.")
+                        print("[DATASET LOADER] INFO: Dataset 'Teacher for PyRomusa AI' loaded successfully.")
                     except ImportError as e:
-                        print(f"MINOR ERROR: Could not import dataset 'Teacher for PyRomusa AI' module. Reason: {e}")
+                        print(f"[DATASET LOADER] MINOR ERROR: Could not import dataset 'Teacher for PyRomusa AI' module. Reason: {e}")
                     except Exception as e:
-                        print(f"ERROR: An error occurred while loading 'Teacher for PyRomusa AI' dataset: {e}")
+                        print(f"[DATASET LOADER] ERROR: An error occurred while loading 'Teacher for PyRomusa AI' dataset: {e}")

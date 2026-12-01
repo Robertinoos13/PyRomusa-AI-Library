@@ -23,6 +23,7 @@ It generates text based on a prompt (equivalent to the `bot.reply_at()` function
 |`show_debug`|It displays the valuable values, so you know which training examples the chatbot is missing.|`False`|
 |`new_lines_system`|It allows the chatbot to generate a multi-line response.|`True`|
 |`censored_words`|Specify which words the function should not return directly by replacing them with other words. The dictionary key must be the forbidden word, and its value must be the word that will appear in its place.|`{}`|
+|`show_total_time_of_generating_when_ends`|Once the response has been generated, the number of seconds elapsed from the function call until the completion of its process will be displayed in the console. Set it to `True` to activate|`False`|
 |`audio_engine`|Select a TTS transformation technology (specifically, a Python library designed for this purpose).|`"gTTS"`|
 |`audio_language`|Manually specify the language accent in which the message should be spoken.|`"en"`|
 |`elevenlabs_voice_id`|If ElevenLabs is selected as the TTS engine, a specific human-like voice is used, allowing for a greater variety of sounds.|`"21m00Tcm4TlvDq8ikWAM"`|
@@ -53,6 +54,6 @@ print(bot.reply_with_audio("Hello chatbot, how are you?", audio_engine="pyttsx3"
 
 ---
 
-_**last updated for `PyRomusa AI` version:** 0.10.1_
+_**last updated for `PyRomusa AI` version:** 0.11.1_
 
 _(Keep in mind: an older version means this documentation is more likely not to be 100% accurate for the latest available version.)_

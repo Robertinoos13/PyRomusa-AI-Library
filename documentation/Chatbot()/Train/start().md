@@ -6,7 +6,9 @@ Start training the chatbot so that, once invoked, it can generate human-like tex
 
 ## Parameters
 
-no parameters required
+|name|description|default value|
+|:-:|:-:|:-:|
+|`show_total_time_of_training_when_ends`|Once the response has been generated, the number of seconds elapsed from the function call until the completion of its process will be displayed in the console. Set it to `True` to activate|`False`|
 
 
 ## Returns
@@ -41,6 +43,6 @@ print(f"BOT: {bot.reply_at(prompt=input("USER: "))}")
 
 ---
 
-_**last updated for `PyRomusa AI` version:** 0.10.1_
+_**last updated for `PyRomusa AI` version:** 0.11.1_
 
 _(Keep in mind: an older version means this documentation is more likely not to be 100% accurate for the latest available version.)_

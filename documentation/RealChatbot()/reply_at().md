@@ -16,6 +16,7 @@ Generate a text response based on the training examples the chatbot was trained 
 |`feedback_mode`|If set to True, it allows you to indicate whether the response is good (y) or not (n) after each generation.|`False`|
 |`max_allowed_similarity_procent_with_banned_replies`|Set a maximum percentage for the similarity between the response to be returned and the responses prohibited by the user in their feedback. If the calculated similarity exceeds the value of this parameter, a regeneration is attempted.|`0.8`|
 |`max_attempts_to_regenerate_in_feedback_mode`|Represents the maximum number of consecutive times a regeneration can occur because the response is considered incorrect.|`3`|
+|`show_total_time_of_generating_when_ends`|Once the response has been generated, the number of seconds elapsed from the function call until the completion of its process will be displayed in the console. Set it to `True` to activate|`False`|
 
 ## Returns
 
@@ -39,6 +40,6 @@ print(bot.reply_at("Hello chatbot, how are you?"))
 
 ---
 
-_**last updated for `PyRomusa AI` version:** 0.11.0_
+_**last updated for `PyRomusa AI` version:** 0.11.1_
 
 _(Keep in mind: an older version means this documentation is more likely not to be 100% accurate for the latest available version.)_
