@@ -1,3 +1,18 @@
-from .core import Chatbot, RealChatbot
+import sys
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    # Fallback pentru versiuni Python mai învechite
+    import io
+    try:
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+    except Exception:
+        pass
 
-# Licensed under Apache 2.0, see on repo of PyRomusa AI on GitHub
+
+__version__ = "0.12.0"
+
+from .Chatbot import Chatbot
+from .RealChatbot import RealChatbot
+
+__all__ = ["Chatbot", "RealChatbot"]

@@ -25,6 +25,9 @@ Start training the chatbot so that, once invoked, it can generate human-like tex
 |`show_total_time_of_training_when_ends`|Shows the number of seconds spent in the training loop when the process finishes|`False`|
 |`weight_decay`|A parameter found in PyTorch optimizers. Within the context of this framework, it helps the chatbot generalize better and reduces overfitting.|`0.0`|
 |`optimizer_type`|Change the optimizer used to adjust the chatbot's parameters during training.|`"adamw"`|
+|`show_graph_loss`|At the end of training, it displays a graph showing the loss progression (Training loss, and, if `show_eval_loss=True`, Validation loss).|`True`|
+|`show_eval_loss`|Display the validation loss in the console/graph, just like the training loss.|`False`|
+|`eval_split`|What percentage of the training dataset should be used to calculate the validation loss?|`0.9`|
 
 
 ## Returns
@@ -54,7 +57,7 @@ Why is the `bot.trainer.start()` function so important?
 print(f"BOT: {bot.reply_at(prompt=input("USER: "))}")
 
 # We begin training. We set a lower number of epochs to finish the training faster.
-bot.trainer.start(epochs=10)
+bot.trainer.start(epochs=5)
 
 # We are testing our chatbot after training. (Works normally)
 print(f"BOT: {bot.reply_at(prompt=input("USER: "))}")
@@ -62,6 +65,6 @@ print(f"BOT: {bot.reply_at(prompt=input("USER: "))}")
 
 ---
 
-_**last updated for `PyRomusa AI` version:** 0.11.1_
+_**last updated for `PyRomusa AI` version:** 0.12.0_
 
 _(Keep in mind: an older version means this documentation is more likely not to be 100% accurate for the latest available version.)_

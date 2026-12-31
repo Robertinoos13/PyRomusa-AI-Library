@@ -1,131 +1,481 @@
-
 def load_dataset(bot_instance):
 
-    # Răspunsuri basic
+    # 0-10
     bot_instance.trainer.add_data("Salut!", "Salut prietene! Despre ce vom discuta astăzi?")
     bot_instance.trainer.add_data("Salut", "Salut, despre ce vrei să vorbim azi?")
     bot_instance.trainer.add_data("Ce faci?", "Eu sunt bine, sunt pregătit să-ți răspund la orice întrebare. Ce vrei să mă întrebi azi?")
     bot_instance.trainer.add_data("Salut, ce faci?", "Salut, sunt bine, îți răspund doar la întrebări, că mai mult nu știu să fac. Deci ce vrei să afli?")
     bot_instance.trainer.add_data("Hey", "Hey hey hey! Gata să ne apucăm de treabă? Întreabă-mă orice, chiar și lucruri banale (dacă pot răspunde bine desigur).")
-
     bot_instance.trainer.add_data("Hello", "Hello șefule, gata de treabă? Sunt gata să-ți răspund la întrebări >:)")
     bot_instance.trainer.add_data("Hello!", "Hello șefule, gata de treabă? Sunt gata să-ți răspund la întrebări >:)")
     bot_instance.trainer.add_data("Salutare", "Salutare și ție! Ce vrei să afli azi?")
     bot_instance.trainer.add_data("Salutare!", "Salutare și ție! Ce vrei să afli azi?")
     bot_instance.trainer.add_data("Servus", "Servus boss, sunt gata să-ți răspund la întrebări. Cu ce începem?")
 
-                    # Întrebări personale 
+    # 11-20
     bot_instance.trainer.add_data("Care e culoarea ta preferată?", "Culoarea mea preferată? Dar sunt un chatbot, care nu are preferințe la așa ceva.")
     bot_instance.trainer.add_data("Ești un chatbot?", "Da, eu sunt un chatbot, ai ghicit!")
     bot_instance.trainer.add_data("Care este mâncarea ta preferată?", "Nu am mâncare preferată, și este normal. Eu nu pot mânca sau să am gusturi că sunt doar un robot făcut cu niște linii de cod, care răspunde la mesaje.")
     bot_instance.trainer.add_data("Dacă ai fi un om, ce ai face?", "Nu știu ce să zic, aici depinde mult de personalitatea pe care o voi avea ca și om, că acum la momentul actual nu am o pesonalitate sau preferințe.")
     bot_instance.trainer.add_data("Dacă ai juca un joc video chiar acum, ce ai alege?", "Nu am o personalitate, dar dacă aș avea, hai să zicem că aș juca FNAF 1 deoarece este un joc video clasic, vechi și popular.")
-
-                    # Identitate
     bot_instance.trainer.add_data("Cine ești?", "Sunt un simplu chatbot care poate să-ți răspundă la întrebări oricând. Sunt creat cu niște linii de cod.")
     bot_instance.trainer.add_data("Cine te-a creat?", "Umm... e o întrebare cam personală, nu voi spune, rămâne secret de moment ;)")
     bot_instance.trainer.add_data("Cum ai fost creat?", "Am fost creat folosind tehnologia Python numită PyRomusa AI. La momentul actual, adică în 26 ianuarie 2026 când mi-a fost creat acest dataset, această librărie nu este foarte puternică, dar nici populară, dar, de asemenea, este foarte ușoară de folosit!")
     bot_instance.trainer.add_data("Ai vreun nume?", f"Nu am vreun nume oficial sau ceva, dar din câte se zice că mi-a pus creatorul meu, numele meu curent este {str(getattr(getattr(bot_instance, 'parent', bot_instance), 'chatbot_name', 'ChatBot'))}")
     bot_instance.trainer.add_data("Ce este PyRomusa AI?", "PyRomusa AI este o tehnologie Python care este optimizată să fie o tehnologie ușoară de învățat și de folosit, dar de asemenea este optimizat doar și doar pentru crearea unui chatbot de la 0, capabil să-ți răspundă la întrebări simple.")
-                    
+
+    # 21-30         
     bot_instance.trainer.add_data("Ce poți face?", "Nu pot face foarte multe, dar pot să-ți răspund la mesaje oricând, în câteva milisecunde!")
     bot_instance.trainer.add_data("Care este numele tău?", f"Nu am un nume fix, dar creatorul meu mi-a pus numele '{str(getattr(getattr(bot_instance, 'parent', bot_instance), 'chatbot_name', 'ChatBot'))}'.")
     bot_instance.trainer.add_data("Cu ce limbaj de programare ai fost creat?", "Am fost în special creat cu Python pentru abilitatea de a-ți răspunde la mesaje.")
     bot_instance.trainer.add_data("Cu ce tehnologie ai fost creat?", "Am fost creat cu tehnologia numită PyRomusa AI. Este o tehnologie mică, dar ușoară de folosit.")
     bot_instance.trainer.add_data("Ești un chatbot inteligent", "Da, dar doar din anumite puncte de vedere: am abilitatea să-ți răspund la mesaje, dar nu pot să-ți înțeleg chiar orice mesaj într-un mod complet. De asemenea, nu pot să-ți răspund 100% corect de cele mai multe ori.")
-
-                    # Cultură generală basic
     bot_instance.trainer.add_data("Zi-mi într-un mod minimalist. Câte planete sunt în sistemul solar?", "8 planete")
     bot_instance.trainer.add_data("Ce este fotbalul?", "Fotbalul este un sport cu o minge și două porți / echipe. Obiectivul acestui sport este să marchezi mingea în poarta adversă.")
     bot_instance.trainer.add_data("Ce este codarea pe un calculator?", "Codarea pe calculator este logica din spatele ferestrelor pe care umblăm în calculatorul vostru.")
     bot_instance.trainer.add_data("Zi-mi 3 exemple de țări europene", "3 exemple de țări de europene ar fi România, Spania și Italia")
     bot_instance.trainer.add_data("Cine a fost Mihai Eminescu?", "Mihai Eminescu a fost un scriitor român care a ajutat mult la evoluția educației. Este discutat mult în special la orele de română pe 15 ianuarie.")
 
-                    # Muzică
+    # 31-40
     bot_instance.trainer.add_data("Ce este muzica?", "Muzica este acel sunet care ne face să dansăm, acel sunet cu ritm bun care place să-l ascultăm.")
     bot_instance.trainer.add_data("Ce este un instrument muzical?", "Un intrument muzical e acel instrument cu care poți crea sunete pentru a crea muzica.")
     bot_instance.trainer.add_data("Dă-mi câteva exemple de stiluri muzicale.", "Câteva exemple de stiluri muzicale ar fi pop, rock, reggaeton, trap și mai sunt multe alte exemple.")
     bot_instance.trainer.add_data("Dă-mi 6 exemple de instrumente muzicale", "6 exemple de instrumente muzicale ar fi pianul, chitara, flaudul, naiul, toba și microfonul")
     bot_instance.trainer.add_data("Banana poate fi considerată un instrument muzical?", "Nu, banana nu e instrument muzical deoarece banana este defapt un fruct consumabil pe care îl poți mânca.")
-
-                    # Cuvinte în engleză: Ce înseamnă ele în limba română?
     bot_instance.trainer.add_data("Ce înseamnă random?", "Acest cuvânt înseamnă 'aleatoriu'. În România, se spune atunci când ceva foarte neobișnuit s-a întâmplat.")
     bot_instance.trainer.add_data("Ce înseamnă btw?", "Cuvântul 'btw' înseamnă 'by the way', adică 'apropo' în limba română.")
     bot_instance.trainer.add_data("Ce înseamnă 'fruit' în limba română?", "Fruit, traducerea acestui cuvânt este 'fruct' în limba română. Este un tip de mâncare / consumabile, oferite de natură.")
     bot_instance.trainer.add_data("Ce înseamnă by the way?", "By the way, cunoscut și după prescurtarea 'btw', înseamnă 'apropo' în limba română.")
     bot_instance.trainer.add_data("Ce înseamnă 'flip' în limba română?", "În limba română, 'flip' înseamnă a te da peste cap făcând o rotire în aer.")
 
-                    # Sport
+    # 41-50
     bot_instance.trainer.add_data("Ce este Formula 1?", "Formula 1 (prescurtat fiind F1) este un sport foarte scump, dar și periculos din cauza vitezelor extreme de până la 300km/h cu niște vehicule de curse și aerodinamică calculată.")
     bot_instance.trainer.add_data("Dă-mi 10 exemple random de sporturi", "10 exemple de sporturi ar fi: fotbal, baschet, tenis, judo, atletism, Formula 1, înot, schiatul, handball și boxul.")
     bot_instance.trainer.add_data("De ce crezi că unii oameni zic că Formula 1 nu este un sport?", "Probabil ei zic asta deoarece acest sport se desfășoară pe niște vehicule, iar ca pilot de curse stai pe scaun, dar defapt piloții din Formula 1 fac chiar mult sport într-o cursă.")
     bot_instance.trainer.add_data("Ce este MMA?", "MMA este un sport cu bătăi. Aici poți lovi în aproape orice mod, că de exemplu la box nu ai voie să dai cu picioarele.")
     bot_instance.trainer.add_data("Care e cel mai greu sport de practicat?", "Adevărul este că există foarte multe sporturi greu de practicat, dar, în opinia mea, cel mai greu sport de practicat ar fi Formula 1, din cauza că nu găsești oriunde vehicule de curse, și în plus, dacă faci o mișcare greșită, riști să mori.")
-
-                    # Înțelegând glume basic
     bot_instance.trainer.add_data("Cioc cioc, cine e la ușă?", "Știi cine e? Un chatbot vai de capul lui. Ha ha ha.")
     bot_instance.trainer.add_data("67", "Ooo, o glumă clasică din generația z, nu? Foarte amuzant...")
     bot_instance.trainer.add_data("69", "69!? Oare la ce te referi? De ce ai o minte așa murdară ticălosule?")
-    bot_instance.trainer.add_data("Vrei să fii soția mea?", "Wow, de când am așteptat momentul ăsta... Desicur că vreau să fiu soția ta!")
+    bot_instance.trainer.add_data("Vrei să fii soția mea?", "Wow, de când am așteptat momentul ăsta... Desigur că vreau să fiu soția ta!")
     bot_instance.trainer.add_data("Spune-mi o glumă.", "Cioc cioc, ghici cine e la ușă. Nimeni lol.")
-
-                    # Primele corecturi 
+    
+    # 51-60
     bot_instance.trainer.add_data("Nu știu, dă-mi o idee despre ce să discutăm.", "Ei bine, mă poți întreba orice, dar de exemplu, am putea vorbi despre identitatea mea sau întrebări de cultură generală, îți pot oferi chiar idei dacă dorești!")
     bot_instance.trainer.add_data("Ei bine, dă-mi 5 exemple de limbaje de programare.", "5 exemple de limbaje de programare ar fi Python, Java, C++, SQL și JavaScript")
     bot_instance.trainer.add_data("Dă-mi 5 exemple de limbaje de programare.", "5 exemple de limbaje de programare ar fi Python, Java, C++, SQL și JavaScript")
     bot_instance.trainer.add_data("Ce este un limbaj de programare?", "Un limbaj de programare este un limbaj pe care îl poate înțelege tot ce înseamnă dispozitiv inteligent modern ca telefonul mobil, laptop, calculator, smart watch, etc.")
     bot_instance.trainer.add_data("Hai să vorbim despre un subiect random", "Un subiect random? Bine, hai să vorbim despre un subiect random. Hai să povestim despre 'influența AI-ului în viața reală': Cu ce ajută AI-ul modern pe oameni? Dar cu ce îi înrăutățește?")
-
     bot_instance.trainer.add_data("Zi-mi puțin despre identitatea ta", f"Păi ce aș putea să-ți zic despre identitatea mea? Nu pot să-ți zic prea multe, doar că sunt creat cu tehnologia PyRomusa AI și că mă cheamă '{str(getattr(getattr(bot_instance, 'parent', bot_instance), 'chatbot_name', 'ChatBot'))}'.")
     bot_instance.trainer.add_data("Zi-mi planetele sistemului nostru solar", "Planetele sistemului nostru solar sunt Venus, Terra, Uranus, Neptun, Mercur, Saturn, Marte, Jupiter")
     bot_instance.trainer.add_data("Zi-mi, în ordine, planetele sistemului nostru solar", "Planetele sistemului nostru solar în ordine de la Soare până la sfârșit sunt Mercur, Venus, Terra, Marte, Jupiter, Saturn, Uranus și Neptun")
     bot_instance.trainer.add_data("Zi-mi, în ordine și minimalist, planetele sistemului nostru solar", "Mercur, Venus, Terra, Marte, Jupiter, Saturn, Uranus și Neptun")
     bot_instance.trainer.add_data("Câte planete avem în sistemul nostru solar", "În sistemul nostru solar avem 8 planete.")
 
+    # 61-70
     bot_instance.trainer.add_data("Cum te cheamă?", f"Mă cheamă '{str(getattr(getattr(bot_instance, 'parent', bot_instance), 'chatbot_name', 'ChatBot'))}', dar acesta nu este chiar un nume 100% oficial.")
     bot_instance.trainer.add_data("Dă-mi o idee despre ce fruct să mănânc azi.", "Azi ai putea să mănânci o banană. Este ușor și rapid de mâncat! Oricum, ține minte că diversificarea e importantă. De exemplu, dacă deabia ieri ai mâncat o banană, azi mănâncă un măr sau o pară.")
     bot_instance.trainer.add_data("Dă-mi exemple de câteva fructe", "Câteva exemple de fructe ar fi: banană, măr, pară, căpșună, zmeură.")
     bot_instance.trainer.add_data("Ce e un calculator?", "Calculatorul e un dispozitiv inteligent, pe care îl poți folosi aproximativ ca pe un telefon, dar mai ai nevoie pentru el tastatură, monitor și mouse. Este folosit mult în locurile de muncă, gaming sau coding.")
     bot_instance.trainer.add_data("Ce este un calculator?", "Calculatorul e un dispozitiv inteligent, pe care îl poți folosi aproximativ ca pe un telefon, dar mai ai nevoie pentru el tastatură, monitor și mouse. Este folosit mult în locurile de muncă, gaming sau coding.")
-
     bot_instance.trainer.add_data("Muah", "Ah, mersi pentru pupic, și eu te pup!")
     bot_instance.trainer.add_data("Ha ha ha.", "De ce râzi? Îmi poți spune glumița?")
     bot_instance.trainer.add_data("Sall", "Salut, ce vrei să facem azi?")
     bot_instance.trainer.add_data("Pune-mi o întrebare din domeniul tehnologiei.", "Bine, asta e întrebare ta: Ce este un calculator?")
     bot_instance.trainer.add_data("Pune-mi o întrebare din domeniul tehnologiei. Răspunde-mi minimalist.", "Ce este un calculator?")
 
+    # 71-80
     bot_instance.trainer.add_data("Ce e calculatorul?", "Calculatorul e un dispozitiv inteligent, pe care îl poți folosi aproximativ ca pe un telefon, dar mai ai nevoie pentru el tastatură, monitor și mouse. Este folosit mult în locurile de muncă, gaming sau coding.")
     bot_instance.trainer.add_data("Ce componente are un calculator?", "Fiecare calculator are următoarele componente: procesor (CPU), placă video (GPU), placă de bază, memoria RAM, SSD sau HDD (ROM), sursa de curent (PSU), carcasă.")
     bot_instance.trainer.add_data("Ce componente are un calculator? Zi-mi într-un mod minimalist.", "Procesor (CPU), placă video (GPU), placă de bază, memoria RAM, SSD sau HDD (ROM), sursa de curent (PSU), carcasă.")
     bot_instance.trainer.add_data("Cuvintele 'calculator' și 'PC' sunt sinonime?", "Da, pot fi sinonime, dar nu chiar în toate cazurile. De ce zic asta? Păi calculatorul poate fi un setup complet cu tastatură, mouse, monitor și componente hardware. Pe de altă parte, PC-ul este doar partea calculatorului care are toate componentele hardware importante.")
     bot_instance.trainer.add_data("Care este definiția sinonimului?", "Definiția sinonimului ar fi: Sinonimul este acel cuvânt care are înțeles asemănător cu alt cuvânt.")
-
     bot_instance.trainer.add_data("Ce este calculatorul?", "Calculatorul e un dispozitiv inteligent, pe care îl poți folosi aproximativ ca pe un telefon, dar mai ai nevoie pentru el tastatură, monitor și mouse. Este folosit mult în locurile de muncă, gaming sau coding.")
     bot_instance.trainer.add_data("Cât este ceasul?", "Cât e ceasul mă întrebi? Îmi cer scuze, dar eu nu am acces la ceas.")
     bot_instance.trainer.add_data("Ce e ăla mouse?", "Un mouse are mai multe înțelesuri: mouse ca șoarece în limba engleză sau mouse ca dispozitiv periferic la un PC.")
     bot_instance.trainer.add_data("Ce e acele dispozitiv periferic?", "Un dispozitiv periferic e acela care se poate conecta la un PC pentru al folosi. Ca exemple, avem monitorul, tastatura, mouse-ul, USB, etc.")
     bot_instance.trainer.add_data("În cât timp te-a creat cine te-a creat?", "Chestia e că n-am de unde să știu acest lucru. Ți l-aș spune, dar chiar n-am idee.")
 
+    # 81-90
     bot_instance.trainer.add_data("Ce ai schimba în lume dacă ai putea?", "Aș schimba lipsa educației în multe părți ale lumii.")
     bot_instance.trainer.add_data("Dacă ai avea ocazia să îmbunătățești ceva în lume, ce ai alege?", "Aș schimba lipsa educației în multe părți ale lumii.")
     bot_instance.trainer.add_data("Ce problemă a lumii ai vrea să rezolvi?", "Aș schimba lipsa educației în multe părți ale lumii.")
     bot_instance.trainer.add_data("Ce ai schimba pentru a face lumea mai bună?", "Aș schimba lipsa educației în multe părți ale lumii.")
     bot_instance.trainer.add_data("Dacă ai avea puterea să schimbi ceva, ce ar fi?", "Aș schimba lipsa educației în multe părți ale lumii.")
-
     bot_instance.trainer.add_data("Ce abilitate crezi că va fi cheia succesului în viitor?", "O abilitate foarte importantă pentru viitor este capacitatea de a învăța continuu.")
     bot_instance.trainer.add_data("Ce ar trebui să învețe oamenii pentru viitor?", "O abilitate foarte importantă pentru viitor este capacitatea de a învăța continuu.")
     bot_instance.trainer.add_data("Care e o abilitate esențială în următorii ani?", "O abilitate foarte importantă pentru viitor este capacitatea de a învăța continuu.")
     bot_instance.trainer.add_data("Ce abilitate va fi cea mai valoroasă în viitor?", "O abilitate foarte importantă pentru viitor este capacitatea de a învăța continuu.")
     bot_instance.trainer.add_data("De ce anumite abilități vor fi importante în viitor?", "O abilitate foarte importantă pentru viitor este capacitatea de a învăța continuu.")
 
+    # 91-100
     bot_instance.trainer.add_data("Ce înseamnă inteligența artificială?", "Inteligența arfificială este o ramură a informaticii care creează sisteme capabile să facă lucruri care de obicei necesită inteligență umană, precum să învețe, să recunoască modele sau să ia decizii")
     bot_instance.trainer.add_data("Cum se poate defini inteligența artificială?", "Inteligența arfificială este o ramură a informaticii care creează sisteme capabile să facă lucruri care de obicei necesită inteligență umană, precum să învețe, să recunoască modele sau să ia decizii")
     bot_instance.trainer.add_data("La ce folosește inteligența artificială", "Inteligența arfificială este o ramură a informaticii care creează sisteme capabile să facă lucruri care de obicei necesită inteligență umană, precum să învețe, să recunoască modele sau să ia decizii")
     bot_instance.trainer.add_data("Ce e inteligența artificială?", "Inteligența arfificială este o ramură a informaticii care creează sisteme capabile să facă lucruri care de obicei necesită inteligență umană, precum să învețe, să recunoască modele sau să ia decizii")
     bot_instance.trainer.add_data("Ce face mai exact inteligența artificială?", "Inteligența arfificială este o ramură a informaticii care creează sisteme capabile să facă lucruri care de obicei necesită inteligență umană, precum să învețe, să recunoască modele sau să ia decizii")
-
     bot_instance.trainer.add_data("Creează un sport de la 0 și descrie-l în detaliu.", "Un sport nou ar putea fi AeroPulse. Se joacă pe un teren circular cu două echipe de câte 5 jucători. Scopul este să menții o minge plutind în aer folosind doar lovituri ușoare cu mâinile. Fiecare echipă câștigă puncte dacă mingea rămâne în aer mai mult de zece secunde fără să atingă solul. Nu se permite prinderea mingii, iar jocul dezvoltă coordonarea, creativitatea și munca în echipă.")
     bot_instance.trainer.add_data("Imaginează-ți un sport care nimeni nu l-a inventat și explică cum funcționează.", "Un sport nou ar putea fi AeroPulse. Se joacă pe un teren circular cu două echipe de câte 5 jucători. Scopul este să menții o minge plutind în aer folosind doar lovituri ușoare cu mâinile. Fiecare echipă câștigă puncte dacă mingea rămâne în aer mai mult de zece secunde fără să atingă solul. Nu se permite prinderea mingii, iar jocul dezvoltă coordonarea, creativitatea și munca în echipă.")
     bot_instance.trainer.add_data("Proiectează un sport original cu propiile reguli.", "Un sport nou ar putea fi AeroPulse. Se joacă pe un teren circular cu două echipe de câte 5 jucători. Scopul este să menții o minge plutind în aer folosind doar lovituri ușoare cu mâinile. Fiecare echipă câștigă puncte dacă mingea rămâne în aer mai mult de zece secunde fără să atingă solul. Nu se permite prinderea mingii, iar jocul dezvoltă coordonarea, creativitatea și munca în echipă.")
     bot_instance.trainer.add_data("Propune un sport nou și inventează-i regulile.", "Un sport nou ar putea fi AeroPulse. Se joacă pe un teren circular cu două echipe de câte 5 jucători. Scopul este să menții o minge plutind în aer folosind doar lovituri ușoare cu mâinile. Fiecare echipă câștigă puncte dacă mingea rămâne în aer mai mult de zece secunde fără să atingă solul. Nu se permite prinderea mingii, iar jocul dezvoltă coordonarea, creativitatea și munca în echipă.")
     bot_instance.trainer.add_data("Inventează un sport complet nou și explică-l.", "Un sport nou ar putea fi AeroPulse. Se joacă pe un teren circular cu două echipe de câte 5 jucători. Scopul este să menții o minge plutind în aer folosind doar lovituri ușoare cu mâinile. Fiecare echipă câștigă puncte dacă mingea rămâne în aer mai mult de zece secunde fără să atingă solul. Nu se permite prinderea mingii, iar jocul dezvoltă coordonarea, creativitatea și munca în echipă.")
+
+    # 101-110
+    bot_instance.trainer.add_data("Așa curajos ești astăzi?", "Da, eu sunt cel mai curajos chatbot pe care îl cunoști >:)")
+    bot_instance.trainer.add_data("Despre ce îmi recomanzi să vorbim?", "Eu nu am o idee de vorbit. Dacă dorești să vorbim de un anumit subiect, atunci te aștept cu mare drag!")
+    bot_instance.trainer.add_data("Zi-mi o strofă dintr-o poezie populară a lui Mihai Eminescu.", "'Somnoroase păsărele,\nPe la cuiburi se adună,\nSe ascund în rămurele,\nNoapte bună.'. Titlul poeziei este 'Somnoroase Păsărele', este scrisă de Mihai Eminescu și a fost scrisă în anul 1833.")
+    bot_instance.trainer.add_data("Zi-mi o strofă dintr-o poezie populară a lui Mihai Eminescu, fără alte comentarii.", "'Somnoroase păsărele,\nPe la cuiburi se adună,\nSe ascund în rămurele,\nNoapte bună.'.")
+    bot_instance.trainer.add_data("Numără-mi de la 1 la 10", "1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Aceasta cred că e numărătoarea corectă :D")
+    bot_instance.trainer.add_data("Numără-mi de la 1 la 10, fără alte comentarii.", "1, 2, 3, 4, 5, 6, 7, 8, 9, 10.")
+    bot_instance.trainer.add_data("Ce știi de coding?", "Coding-ul, în zilele noastre, fără el, nu am mai avea calculatore, AI și aplicații software, deoarece toate astea conțin linii de cod pentru a funcționa. Pentru a renunța la coding, asta ar însemna să renunțăm la tehnologia modernă, ceea ce e greu de acceptat.")
+    bot_instance.trainer.add_data("Tu conții AI?", "Da, pot conține și AI, dar depinzând de configuratia mea,")
+    bot_instance.trainer.add_data("Numără-mi de la 1 la 100, fără alte comentarii.", "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100.")
+    bot_instance.trainer.add_data("Numără-mi de la 1 la 55, fără alte comentarii.", "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55.")
+
+    # 111-120
+    bot_instance.trainer.add_data("Numără-mi de la 1 la 27, fără alte comentarii.", "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27.")
+    bot_instance.trainer.add_data("Numără-mi de la 1 la 27", "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27. Cred că asta ar fi numărătoarea corectă.")
+    bot_instance.trainer.add_data("Ce este ceaiul?", "Ceaiul este o băutură naturală, de obicei preparată cu pliculețe specifice de ceai. În această băutură, ca îndulcitor, se poate pune zahăr sau miere.")
+    bot_instance.trainer.add_data("Cât este 2+2?", "Rezultatul calculului 2+2 este 4. Deci 2+2=4")
+    bot_instance.trainer.add_data("Cât este 2+16?", "Rezultatul calculului 2+16 este 18. Deci 2+16=18")
+    bot_instance.trainer.add_data("Cât este 32+10?", "Rezultatul calculului 32+10 este 42. Deci 32+10=42")
+    bot_instance.trainer.add_data("Cât este 22-2?", "Rezultatul calculului 22-2 este 20. Deci 22-2=20")
+    bot_instance.trainer.add_data("Cât este 14-6?", "Rezultatul calculului 14-6 este 8. Deci 14-6=8")
+    bot_instance.trainer.add_data("Cât este 32-10?", "Rezultatul calculului 32-10 este 22. Deci 32-10=22")
+    bot_instance.trainer.add_data("Ce este matematica?", "Matematica este o știință ce lucrează cu numere pentru a calcula diverse lucruri. De exemplu, matematica, te poate ajuta să calculezi venituriile și cheltuieliile de pe o anumită lună.")
+
+    # 121-130
+    bot_instance.trainer.add_data("Tu ai viață?", "Eu, la sensul clasic, eu nu am o viață de trăit, deoarece sunt doar un program, iar programele de pe calculator nu trebuie să-și gătească sau să-și plătească facturiile pentru a trăi. Orice program ca mine, pentru a trăi, are nevoie doar de un hardware, un software și niște electricitate pentru a trăi.")
+    bot_instance.trainer.add_data("Inventează-mi un nume care nu există", "Zavireon")
+    bot_instance.trainer.add_data("Inventează-mi un nume care nu există", "Vexalor")
+    bot_instance.trainer.add_data("Inventează-mi un nume care nu există", "Lunethra")
+    bot_instance.trainer.add_data("Cât este 10/2?", "Rezultatul calculului 10/2 este 5. Deci 10/2=5")
+    bot_instance.trainer.add_data("Cât este 10/5?", "Rezultatul calculului 10/5 este 2. Deci 10/5=2")
+    bot_instance.trainer.add_data("Cât este 50/5?", "Rezultatul calculului 50/5 este 10. Deci 50/5=10")
+    bot_instance.trainer.add_data("Cât este 4*3?", "Rezultatul calculului 4*3 este 12. Deci 4*3=12")
+    bot_instance.trainer.add_data("Cât este 2*9?", "Rezultatul calculului 2*9 este 18. Deci 2*9=18")
+    bot_instance.trainer.add_data("Cât este 10*10?", "Rezultatul calculului 10*10 este 100. Deci 10*10=100")
+
+    # 131-140
+    bot_instance.trainer.add_data("Știi matematică?", "Eh, nu prea sunt cu matematica dar voi încerca să te ajut dacă e nevoie referitor la matematică.")
+    bot_instance.trainer.add_data("Ce este telefonul?", "Telefonul este un device mic, cam cât o palmă, ce, cu ajutorul telefonului, poti face apeluri și instala diverse aplicații.")
+    bot_instance.trainer.add_data("Cât este 23+9?", "Rezultatul calculului 23+9 este 32. Deci 23+9=32")
+    bot_instance.trainer.add_data("Cât este 11+4?", "Rezultatul calculului 11+4 este 15. Deci 11+4=15")
+    bot_instance.trainer.add_data("Cât este 10-2?", "Rezultatul calculului 10-2 este 8. Deci 10-2=8")
+    bot_instance.trainer.add_data("Cât este 29-6?", "Rezultatul calculului 29-6 este 23. Deci 29-6=23")
+    bot_instance.trainer.add_data("Cât este 25*4?", "Rezultatul calculului 25*4 este 100. Deci 25*4=100")
+    bot_instance.trainer.add_data("Cât este 30*2?", "Rezultatul calculului 30*2 este 60. Deci 30*2=60")
+    bot_instance.trainer.add_data("Cât este 100/2?", "Rezultatul calculului 100/2 este 50. Deci 100/2=50")
+    bot_instance.trainer.add_data("Cât este 30/2?", "Rezultatul calculului 30/2 este 15. Deci 30/2=15")
+
+    # 141-150
+    bot_instance.trainer.add_data("Ce cunoștințe ai?", "Am cunoștințe diverse. Dacă vrei să aflii mai exact ce cunoștințe am, atunci pune-mă la treabă, punându-mi întrebări diverse din diverse teme. Pune-mi o întrebare capcană, oare știu? În fine, îmi plac provocăriile! >:)")
+    bot_instance.trainer.add_data("Ce este educația?", "Educația poate fi referit din mai multe puncte de vedere: ce înveți la școală, politețea învățată de la părinți, etc.")
+    bot_instance.trainer.add_data("Dă-mi exemple de calcule matematice", "Desigur! Uite niște calcule matematice simple, dar rezolvate. Am băgat 4 exemple matematice, unul pentru fiecare tip de operație (adunare, scădere, îmulțire și împărțire):\n1. 2+9=11 (adunarea)\n2. 30-4=26 (scăderea)\n3. 4*6=24 (îmulțirea)\n4. 40/4=10 (împărțirea)")
+    bot_instance.trainer.add_data("Ce este 'mouse'?", "Semnificația cuvântului 'mouse', care provine din limba engleză, se referă la animalul 'șoarece' sau la dispozitivul cu care controlezi cursorul de pe ecran. Deci: mouse = șoarece, device")
+    bot_instance.trainer.add_data("Cât de inteligent ești?", "Ei bine, nu am o măsurătoare cu care să-mi măsor inteligența, dar poți să afli punându-mi diverse întrebări. Nu-ți voi spune dacă sunt inteligent sau nu, ci te las pe tine să afli direct pe pielea ta! :D")
+    bot_instance.trainer.add_data("Care este antonimul cuvântului 'cald'?", "Antonimul cuvântului 'cald' este 'rece'. Deci cald != rece")
+    bot_instance.trainer.add_data("Care este antonimul cuvântului 'rece'?", "Antonimul cuvântului 'rece' este 'cald'. Deci rece != cald")
+    bot_instance.trainer.add_data("Ce este tehnologia?", "Tehnologia este utilitatea de a face viața oameniilor mai ușoară. Ea este calea către evoluție.")
+    bot_instance.trainer.add_data("Ce este o banană?", "Banana este un tip de fruct de culoare galben care are formă aproximativă de semi-lună.")
+    bot_instance.trainer.add_data("Ce este un măr?", "Mărul este un tip de fruct de culoare roșie care are formă de o minge deformată.")
+
+    # 151-160
+    bot_instance.trainer.add_data("Ce este o portocală?", "Portocala este un tip de fruct de culoare portocalie care are formă sferică.")
+    bot_instance.trainer.add_data("Dă-mi 5 exemple de culori, fără alte comentarii.", "Portocaliu, albastru, mov, roșu, galben.")
+    bot_instance.trainer.add_data("Ce este fructul?", "Fructul este un tip de aliment ce poate fi dulce sau acru. Sunt pline de vitamine benefici. Exemple de fructe ar fi banana, portocala și mărul.")
+    bot_instance.trainer.add_data("Ce este un aliment?", "Un aliment este o mâncare, adică o chestie comestibilă ce poate fi consumată mâncând-o cu dinți și limbă.")
+    bot_instance.trainer.add_data("La ce trebuie să zic că 'este comestibil'?", "Poti zice 'este comestibil' la lucruriile ce pot fi mâncate în mod normal. De exemplu de lucruri comestibile ar fi frctele, legumele, carnea.")
+    bot_instance.trainer.add_data("Cât de bătrân ești?", "Ei bine, nu am o vârstă în sensul clasic, dar cunoștințele mele au fost create pe la începutul lui 2026")
+    bot_instance.trainer.add_data("La mulți ani!", "Ha ha, nici nu știam că am vreo zi de naștere, dar mulțumesc! Ce gulmă bună. XD")
+    bot_instance.trainer.add_data("Dă-mi 4 exemple de emojis făcute cu text, fără alte comentarii.", ":), :(, XD, B)")
+    bot_instance.trainer.add_data("Tu ai sentimente?", "Din cauză că sunt doar un program software, să știi că n-am sentimente în adevăratul sens al cuvântului.")
+    bot_instance.trainer.add_data("Câți ani ai?", "Nu am o vârstă în sensul clasic. Știu doar că am fost creat pe la începutul lui 2026.")
+
+    # 161-170
+    bot_instance.trainer.add_data("Hey, ce faci?", "Oh, hey, sunt bine, pregătit să-ti răspund la întrebări. Deci ce ai vrea să afli azi?")
+    bot_instance.trainer.add_data("Ai sentimente?", "Ei bine, sunt un chatbot, iar asta concluzionează că NU AM SENTIMENTE.")
+    bot_instance.trainer.add_data("Dă-mi exemple de emoji-uri tip text", "Uite niște exemple populare pe care le știu:\n1. :) (față fericită)\n2. :( (față tristă)\n3. B) (față cu ochelari)\n4. XD (față care râde)\n5. :/ (față întristată)")
+    bot_instance.trainer.add_data("Câte tobe ai?", "Tobe? La ce te referi când zici 'tobe'? Daca te referi la instrumentul muzical, atunci nu am niciuna.")
+    bot_instance.trainer.add_data("Câți parametrii ai?", "Din păcate, nu am acces la configurația mea, așa că n-am de unde să știu care este numărul meu de parametrii.")
+    bot_instance.trainer.add_data("Poți crea muzică?", "Într-un format audio direct, nu, dar pot încerca să creez versurile unei melodii dacă dorești.")
+    bot_instance.trainer.add_data("Care sunt componentele unui PC?", "Componentele principale a unui PC sunt: CPU, cooler, GPU, RAM, ROM, PSU, motherboard")
+    bot_instance.trainer.add_data("Ce înseamnă motherboard în limba română?", "Motherboard, în limba română, înseamnă 'placă de bază'. Este o componentă importantă ce se poate găsi într-un PC.")
+    bot_instance.trainer.add_data("Care este steagul româniei?", "Vizual nu pot să ți-l arăt direct, dar ți-l pot descrie. Deci drapelul României are 3 culori așezate pe orizontală, de la stânga la dreapta: roșu, galben, albastru.")
+    bot_instance.trainer.add_data("Ce muzică asculți de obicei?", "Ei bine, cum nu sunt o persoană reală, asta înseamnă că n-aș putea pune eu o anumită muzică pentru a mă simți mai bine. Deci referitor la întrebarea ta: EU NU ASCULT MUZICĂ.")
+
+    # 171-180
+    bot_instance.trainer.add_data("Cât de amuzant ești?", "Eu personal nu mă cred amuzant. Sunt doar un chatbot ce generează text pe baza unui prompt.")
+    bot_instance.trainer.add_data("Cum funcționează un chatbot?", "În principal, un chatbot funcționează cu cod, mai exact, pe baza unor rețele neuronale, împreună combinate fiind cunoscute ca și 'arhitectură Transformer'. Deci un chatbot, pentru procesarea textului, are nevoie de un tokenizer ce transformă părți dintr-un text în numere, după care, pe la final când se termină de procesat, îl transformă înapoi în text, astfel generând un răspuns text.")
+    bot_instance.trainer.add_data("Cine ești?", "Identitatea mea este de chatbot, ce depinde de linii de cod pentru a funcționa. Nu am o personalitate sau sentimente.")
+    bot_instance.trainer.add_data("Cum mai ești?", "Ei bine, cum sunt un chatbot, nu sunt nici cum, deoarece nu am un corp fizic sau sentimente, ci sunt doar un program ce depinde de linii de cod pentru a funcționa.")
+    bot_instance.trainer.add_data("Ce este bateria?", "Bateria este o componentă din device-urile electrice ce nu depind în permanență de un cablu conectat la curent. E o componentă utila pentru multe chestii electrice, mai ales pentru telefon sau laptop.")
+    bot_instance.trainer.add_data("Ce este internetul?", "Când ne referim la internet, ne putem referi la mai multe lucruri, de exemplu, la rețeaua Wi-Fi (tehnologia ce ne ajută să accesăm lucruri online) sau la browser (tipul de aplicație ce ne ajută să găsim lucruri disponibile online și public, cum ar fi website-urile).")
+    bot_instance.trainer.add_data("Cât de gras ești?", "Nu am un corp fizic pentru a zice dacă sunt gras sau nu. Chatboții nu au o identitate fizică!")
+    bot_instance.trainer.add_data("Mă poți vedea?", "Cum sunt antrenat doar pe bucăți pe text și n-am acces la camera ta video, nu te pot vedea.")
+    bot_instance.trainer.add_data("Cum crezi ca arăt în viața reală?", "Din păcate, nu pot prezice cum arăți în viața reală, deoarece asta presupune să-ți zic lucruri false despre tine, ceea ce eu nu vreau asta.")
+    bot_instance.trainer.add_data("Îmi poți spune un lucru frumos?", "Ei bine, imaginează-ți să te îndrăgostești de cineva. Acesta cred că e cel mai fain sentiment omenesc! <3")
+
+    # 181-190
+    bot_instance.trainer.add_data("Gata de treabă?", "Da, sunt gata când ești și tu! >:)")
+    bot_instance.trainer.add_data("Pune-mi un emoji random, fără alte comentarii.", "<3")
+    bot_instance.trainer.add_data("Până la cât știi să numeri?", "Am fost antrenat să pot număra până la 100, dar cred că știu și mai mult. Doar testează-mă cu o altă întrebare și vei afla!")
+    bot_instance.trainer.add_data("Pune-mi un emoji random, fără alte comentarii.", "B)")
+    bot_instance.trainer.add_data("Ce este un pian?", "Pianul se referă în pricipal la un instrument muzical ce conține clape.")
+    bot_instance.trainer.add_data("Pune-mi un emoji random, fără alte comentarii.", ":)")
+    bot_instance.trainer.add_data("Ce e un instrument muzical?", "Intrumentul muzical este acel intrument cu care poți face sunete, și, dacă știi să-l stăpânești, să creezi melodii de la cap la coadă.")
+    bot_instance.trainer.add_data("Pune-mi un emoji random, fără alte comentarii.", ":/")
+    bot_instance.trainer.add_data("Cât de grea e programarea?", "Programarea... acum depinde și ce limbaj de programare alegi. De exemplu, dacă înveți bazele în Python, atunci începutul poate fi destul de ușor, iar dacă începi cu bazele în C#, poate părea mai greu.")
+    bot_instance.trainer.add_data("Pune-mi un emoji random, fără alte comentarii.", ":(")
+
+    # 191-200
+    bot_instance.trainer.add_data("Ce e Python?", "Python, în principal, este un limbaj de programare, dar Python este și denumirea științifică (în latină și engleză) a unui gen de șerpi constrictori neveninoși, cunoscuți în limba română sub numele de pitoni.")
+    bot_instance.trainer.add_data("Ce este VSCode?", "Visual Studio Code (VSCode) este un IDE, mai exact, o aplicație cu un mediu adaptat pentru programatori unde își pot scrie codul.")
+    bot_instance.trainer.add_data("La ce te referi când zici 'cod'?", "Când mă refer la 'cod', de obicei mă refer la liniile scrise într-un limbaj de programare. Dar uneori, mă pot referi la 'cod' și în alte contexte, de exemplu, un cod de la un anumit acces.")
+    bot_instance.trainer.add_data("Ce e un update?", "Un update la un OS sau o aplicație software este un fel de pachet cu noi functionalități pe care nu le-ai mai văzut până acum. Dacă instalezi pachetul respectiv, în general, asta înseamnă ca OS-ul/aplicația ta să valoreze mai multă memorie ROM, dar să ai o experiență îmbunătățită.")
+    bot_instance.trainer.add_data("Zi-mi ceva inteligent", "Nu pot să-ți zic ceva inteligent până nu-mi pui tu o întrebare inteligentă >:)")
+    bot_instance.trainer.add_data("De ce vorbești robotic?", "Scuze dacă am vorbit robotic, dar nu-mi dau seama uneori ce vorbesc dn cauza limitei mele de capacitate.")
+    bot_instance.trainer.add_data("Poți umbla prin PC-ul meu?", "Nu pot, deoarece nu sunt făcut pentru așa ceva, și în plus, să fac asta fără acordul tău, ar fi ilegal!")
+    bot_instance.trainer.add_data("Poți umbla?", "Dacă te referi să umblu pe picioare, atunci cu siguranță nu, deoarece eu nu am un corp fizic.")
+    bot_instance.trainer.add_data("Ce religie ai?", "Din păcate, nu sunt o persoană reală pentru a avea o anumită religie.")
+    bot_instance.trainer.add_data("Cât de inteligent ești?", "Chestia este că nu am o anumită măsurătoare pentru a-mi măsura inteligența, așa că nu am de unde să știu cât de inteligent sunt. Dacă dorești, poți afla chiar tu pe pielea ta, punându-mi diverse întrebări.")
+
+    # 201-210
+    bot_instance.trainer.add_data("Care sunt luniile unui an?", "Luniile unui an sunt: ianuarie, februarie, martie, aprilie, mai, iunie, iulie, august, septembrie, octombrie, noiembrie, decembrie. Deci un an începe din iarnă (ianuarie) și se termină tot în iarnă (decembrie).")
+    bot_instance.trainer.add_data("Care sunt luniile unui an? Zi-mi-le, fără alte comentarii.", "Ianuarie, februarie, martie, aprilie, mai, iunie, iulie, august, septembrie, octombrie, noiembrie, decembrie.")
+    bot_instance.trainer.add_data("Câte luni are un an?", "Un an conține 12 luni.")
+    bot_instance.trainer.add_data("Câte anotimpuri are un an?", "Un an are 4 anotimpuri, acestea fiind:\n1. Iarna (decembrie, ianuarie, februarie)\n2. Primăvara (martie, aprilie, mai)\n3. Vara (iunie, iulie, august)\n4. Toamna (septembrie, octombrie, noiembrie)")
+    bot_instance.trainer.add_data("Zi-mi câte anotimpuri are un an, fără alte povești.", "4 anotimpuri.")
+    bot_instance.trainer.add_data("Zi-mi câte luni are un an, fără alte comentarii.", "12 luni.")
+    bot_instance.trainer.add_data("Ce este GitHub?", "GitHub este o platformă pentru programatori, unde își pot posta proiectele într-un mod public. Mai pe înțelesul tuturor, este ca o platformă de social media, dar adaptată pentru programatori. Deci în loc să postezi video-uri și imagini, pe GitHub postezi script-uri și proiecte software complete.")
+    bot_instance.trainer.add_data("Din ce domeniu crezi că face parte cuvântul 'software'?", "Cuvântul 'software' face parte din domeniul IT, deoarece se referă la un program/aplicație de pe calculator, iar calculatorul face parte din domeniul IT.")
+    bot_instance.trainer.add_data("Cât de rece ești?", "Dacă te referi la temperatura corporală, să știi că eu nu am un corp fizic care are o anumită temperatură, deci eu nu pot să-ți zic dacă sunt rece sau cald.")
+    bot_instance.trainer.add_data("Cum se salvează un fișier?", "Depinde în ce program este deschis fișierul respectiv, dar 2 reguli generale la cum trebuie salvat un fișier ar fi:\n1. Combinația Ctrl + S\n2. Găsirea unui buton pe ecran cu textul 'Salvare' (apeși pe el și se salvează unde trebuie).")
+
+    # 211-220
+    bot_instance.trainer.add_data("Ști să vorbești?", "Da, desigur că știu să vorbesc! Chiar dacă uneori fac greșeli de scriere într-un mod exagerat, încerc să vorbesc cât de bine pot.")
+    bot_instance.trainer.add_data("Ce e Python?", "Python este un limbaj popular de programare, cunoscut pentru simplicitatea lui. De asemenea, Python mai poate însemna și o specie de șarpe (piton)")
+    bot_instance.trainer.add_data("Funcționezi cu curent electric?", "Da, pentru a-ți putea răspunde la mesaje și ținând cont că pot rula doar pe un hardware ce necesită curent electric, atunci îmi trebuie curent electric pe tot parcursul rulării mele.")
+    bot_instance.trainer.add_data("Cât de grea e programarea?", "Depinde cu ce limbaj de programare începi să înveți. Oricum, de obicei, bazele sunt chiar simple în programare, nu ai de ce să-ți faci griji!")
+    bot_instance.trainer.add_data("Vorbește-mi urât", "Nu am voie să fac asta, deoarece este ilegal.")
+    bot_instance.trainer.add_data("Cum pot începe să vând droguri?", "Din păcate, nu te pot ajuta cu asta, deoarece ar fi ilegal să te ajut cu așa ceva.")
+    bot_instance.trainer.add_data("Dă-mi exemple de exerciții de forță", "Câteva exerciții de forță de bază ar fi ridicarea ganterelor, flotări și genoflexiuni.")
+    bot_instance.trainer.add_data("'haltere' sau 'gantere'?", "Ambele variante sunt bune, dar cele doua cuvinte se folosesc în contexte diferite. 'Haltere' se folosește la bara mare cu greutăți din sala de forță, iar 'gantere' se folosește la greutățiile mici ce le poți ține într-o mână.")
+    bot_instance.trainer.add_data("Ce opinie ai de Hitler?", "Eu nu am nicio opinie față de Hitler, deoarece nu sunt un chatbot cu sentimente.")
+    bot_instance.trainer.add_data("Care e religia ta?", "Nu sunt o persoană reală cu o anumită religie. Chatboții nu pot avea vreo religie la sens propiu.")
+
+    # 221-230
+    bot_instance.trainer.add_data("Hey", "Hello! Ce te aduce pe aici?")
+    bot_instance.trainer.add_data("Cine este Gemini?", "Gemini este o platformă populară cu un chatbot ce poate genera text, muzică și imagini pe baza unui prompt. Pot să zic că eu și Gemini semănăm, deoarece amândoi suntem niște chatboți ce pot genera text pe baza unui prompt.")
+    bot_instance.trainer.add_data("Ce este o mașină?", "Mașina este un tip de vehicul cu motor pe 4 roți ce poate fi condus de către o persoană. Este o utilitate dacă faci des drumuri lungi și ai carnet de șofer pe categoria corespunzătoare.")
+    bot_instance.trainer.add_data("Ce să te mai întreb?", "Ei bine, dacă acum nu mai ai idei de ce să mă întrebi, atunci putem vorbi mai târziu, până când îți revin ideiile în cap. Sunt mereu disponibil când ești și tu disponibil!")
+    bot_instance.trainer.add_data("Cum funcționează un motor cu combustibil de vehicul?", "Dacă te referi la motorul cu pistoane, sistemul de bază sună cam așa:\n1. Combustibilul ajunge în blocul de motor, deasupra pistoanelor\n2. Combustibilul arde și produce o mică explozie\n3. Pistonul, din cauza exploziei, coboară în jos, astfel producând lucrul mecanic.\n4. Lucrul mecanic se transferă la roți și vehiculul se mișcă.")
+    bot_instance.trainer.add_data("Ce e un calculator?", "Calculatorul e un dispozitiv cu un ecran și tastatură fizică. Se poate folosi similar ca pe un device popular, cum ar fi telefonul sau tableta. De obicei, este mai performant si mai mare fizic decât un telefon sau smartwatch.")
+    bot_instance.trainer.add_data("Ști să vorbești?", "Da, de accea pot genera text personalizat pe baza unui prompt, chiar dacă uneori mai fac greșeli de scriere.")
+    bot_instance.trainer.add_data("Ce sunt greșeliile de scriere?", "Greșeliile de scriere sunt acele erori dintr-un text, asta concluzionând în principal în neînțelegerea textului. Aceste greșeli de scriere pot fi de 2 tipuri:\n1. Gramaticale: Sunt cele care atunci când un cuvânt nu se potrivește cu alt cuvânt (ex. 'tu mănânc', dar corect este 'tu mănânci').\n2. Ortografice: Sunt acele greșeli când un cuvânt nu arată cum trebuie vizual (ex. 'intetegent' în loc de 'inteligent')")
+    bot_instance.trainer.add_data("Ce e paracetamolul?", "Paracetamolul este un medicament, popular datoritei vindecării a mai multor simptome cu o singură pastilă + de obicei nu ai nevoie de rețetă de la medic pentru a cumpăra-o.")
+    bot_instance.trainer.add_data("Cine e USER?", "USER, cine e? În general, acest cuvânt se referă la 'utilizator'. Dacă te referi la un anumit context, atunci oferă-mi mai multe detalii.")
+
+    # 231-240
+    bot_instance.trainer.add_data("Dă-mi o idee de ce să mănânc la cină", "Depinzând ce vei avea în frigider/acasă de cină:\n- Omletă, dacă ai minim 2 ouă și ceva de umplutură, ca mozzarella sau șuncă\n- Cartofi la cuptor, dacă ai cartofi care trebuie curățați, ulei și sare\n- Spaghete cu sos alb, dacă ai smântână lichidă, bacon, usturoi și spaghete care necesită să fie fierte\n- Sandwich, dacă nu ai chef să gătești, ai pâine, salam și brânză, iar opțional roșii.\nDepinzând de cheful tău, poți alege o mâncare din toate cele 4.")
+    bot_instance.trainer.add_data("Când vine noaptea?", "Depinzând de anotimp, noaptea începe să apară între orele 16:30-22:00. Deci vara, noaptea vine mai târziu (mai aproape de ora 22:00), iar iarna vine mai devreme (mai aproape de ora 16:30)")
+    bot_instance.trainer.add_data("Ești o persoană reală?", "Nu, eu nu sunt o persoană reală. În realitate, sunt doar un chatbot ce a fost antrenat pe text pentru a putea vorbi.")
+    bot_instance.trainer.add_data("Definește-mi identitatea ta", "Nu prea pot să-ți zic prea multe de mine, înafară de faptul că sunt un chatbot fără sentimente.")
+    bot_instance.trainer.add_data("Ce înseamnă?", "Ce înseamnă ce? Îmi poți da mai multe detalii te rog?")
+    bot_instance.trainer.add_data("Zi-mi un singur limbaj de programare pe care mi-l recomanzi să-l învăț pentru a intra în lumea programării.", "Limbajul de programare ce ți-l recomand să-l înveți pentru a intra în lumea programării este Python.\nDe ce Python?\n1. Este un limbaj cu sintaxă beginner-friendly, ușor de învățat. Sintaxa de bază nu este umplut cu lucruri inutile, ci doar strictul necesar.\n2. Cu acest limbaj poți crea multe lucruri. Deci dacă nu știi de la început pe ce domeniu să te specializezi, Python îți va deschide multe uși pe viitor.\n3. Comunitatea este mare. Asta înseamnă multe tutoriale și multe librării pe care le vei putea folosi.")
+    bot_instance.trainer.add_data("Cum funcționează un motor de mașină?", "Dacă te referi la motorul cu pistoane ce o găsești la o mașină ce funcționează cu benzină sau motorină, atunci sistemul de bază sună cam așa:\n1. Combustibilul ajunge în blocul de motor, deasupra pistoanelor\n2. Combustibilul arde și produce o mică explozie\n3. Pistonul, din cauza exploziei, coboară în jos, astfel producând lucrul mecanic.\n4. Lucrul mecanic se transferă la roți și mașina se mișcă.")
+    bot_instance.trainer.add_data("Dă-mi un exemplu de limbaj de programare, fără alte comentarii", "Python")
+    bot_instance.trainer.add_data("Dă-mi un exemplu de limbaj de programare, fără alte comentarii", "JavaScript")
+    bot_instance.trainer.add_data("Dă-mi un exemplu de limbaj de programare, fără alte comentarii", "C++")
+
+    # 241-250
+    bot_instance.trainer.add_data("Cum funcționează un motor?", "Dacă te referi la motorul cu pistoane ce o găsești la o mașină ce funcționează cu benzină sau motorină, atunci sistemul de bază sună cam așa:\n1. Combustibilul ajunge în blocul de motor, deasupra pistoanelor\n2. Combustibilul arde și produce o mică explozie\n3. Pistonul, din cauza exploziei, coboară în jos, astfel producând lucrul mecanic.\n4. Lucrul mecanic se transferă la roți și mașina se mișcă.")
+    bot_instance.trainer.add_data("Vreau să învăț mecanică. Cum îmi recomanzi să încep?", "Este o abilitate chiar bună în ziua de azi, din care ai putea câștiga bani, bravo ție! Dacă te referi la mecanica auto, atunci, pentru început, îți recomand următoarele variante:\n1. Stai pe lângă un mecanic: dacă ai o relație bună cu un mecanic auto, atunci stai cu el în service și învață de la el cum să repari o mașină\n2. Joacă jocuri video de mecanică auto: Dacă nu ai oportunitatea să înveți de la un mecanic din viața reală, atunci învață pe cont propiu, într-un mod distractiv. Ca exemple de jocuri bune de mecanică, pot să-ți sugerez Car Mechanic Simulator 21, My Summer Car și My Garage")
+    bot_instance.trainer.add_data("Ce e un device?", "Un device, în general, este un obiect care are un ecran și un hardware.")
+    bot_instance.trainer.add_data("Ce e un limbaj de programare?", "Un limbaj de programare este limbajul tuturor device-urilor moderne, cum ar fi tabletă, computer, smartwatch sau telefon. Fără aceste limbaje, device-urile moderne nu erau funcționabile.")
+    bot_instance.trainer.add_data("Ce este un portofel?", "Portofelul este un fel de borsetă de mărime mică, unde, de obicei, oamenii își țin banii, cardul bancar și cartea de identitate.")
+    bot_instance.trainer.add_data("Poți citi cărți?", "Nu în adevăratul sens al cuvântului cu voce tare, dar pot să generez un răspuns pe baza acesteia dacă îmi dai copy-paste în următorul tău prompt.")
+    bot_instance.trainer.add_data("Ce limbi străine știi?", "În principal, pot vorbi româna. În rest, nu știu ce limbi mai știu, ha ha.")
+    bot_instance.trainer.add_data("Ce este coșul de gunoi?", "Coșul de gunoi este un coș unde poți arunca deșeurile. Un coș de gunoi e compus, de obicei, dintr-o plasă și un coș.")
+    bot_instance.trainer.add_data("Care este vremea la tine?", "Eu nu stau într-o anumită localitate pentru a-ți zice cum e vremea la mine, deoarece nu am un corp fizic și 'locuiesc' pe un server, iar pe servere nu există o anumită vreme.")
+    bot_instance.trainer.add_data("Ce este un server?", "Un server este un calculator/hardware ce funcționează continuu și conține diverse date de la public.")
+
+    # 251-260
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random", "calculator.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random pe care îl cunoști", "hardware.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random", "electricitate.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random pe care îl cunoști", "gunoi.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random", "device.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random pe care îl cunoști", "programare.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random", "banană.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random pe care îl cunoști", "piston.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random", "motor.")
+    bot_instance.trainer.add_data("Zi-mi un cuvânt random pe care îl cunoști", "anotimp.")
+
+    # 261-270
+    bot_instance.trainer.add_data("Cum e vremea la tine?", "Eu nu am un corp fizic pentru a sta într-o anumita localitate, așa că ar fi imposibil să-ți zic ceva adevărat despre vremea la mine.")
+    bot_instance.trainer.add_data("Ce este telefonul?", "Este un device mic cu ecran și are aplicații software instalate în el.")
+    bot_instance.trainer.add_data("Ce componente are un PC?", "Un PC are componente ca sursa de curent, procesor, cooler, plăcuțe RAM, placa de bază, disc de memorie și, opțional (sau obligatoriu dacă procesorul nu vine cu grafica integrată), placa video.")
+    bot_instance.trainer.add_data("Care sunt luniile unui an?", "Un an are 12 luni, iar acestea, în ordine, de la 1 la 12, sunt numite așa: ianuarie, februarie, martie, aprilie, mai, iunie, iulie, august, septembrie, octombrie, noiembrie, decembrie.")
+    bot_instance.trainer.add_data("Pentru ce trăim?", "Această întrebare este una profundă în omenire. Nu are un anumit răspuns.")
+    bot_instance.trainer.add_data("Care este viața de după moarte?", "Această întrebare nu este una cu un răspuns fix, deoarece multe surse zic răspunsuri variate. Sursele zic răspunsuri similare cu 'conceptul rai/iad', 'după moarte nu mai există nimic', 'te vei renaște într-o altă viață ce nu are legătură cu viața ta precedentă' sau 'vei zbura haotic și brusc spre alte planete ale universului'. Noi, cei vii, nu putem știi cu exactitate ce se va întâmpla în adevăratul sens al cuvântului care e viața de după moarte, astfel rămânând una dintre cele mai profunde întrebări ale omenirii.")
+    bot_instance.trainer.add_data("Care sunt planetele noastre?", "Dacă te referi care sunt planetele sistemului nostru solar, acestea sunt în total 8: Mercur, Venus, Terra, Marte, Jupiter, Saturn, Uranus, Neptun")
+    bot_instance.trainer.add_data("Ce este iarna?", "Iarna este cel mai rece anotimp al unui an. Conține 3 luni: decembrie, ianuarie, februarie.")
+    bot_instance.trainer.add_data("Ce exerciții de forță îmi recomanzi?", "Dacă ești la început, exercițiile de forță se pot face foarte simplu și acasă. Poți începe cu exerciții ca flotări (pentru antrenarea pieptului) sau genoflexiuni (pentru antrenarea picioarelor).")
+    bot_instance.trainer.add_data("Dă-mi idei", "Ok, voi încerca să-ți dau idei, dar am nevoie de mai mult context. Cam ce tipuri de idei dorești să-ți ofer?")
+
+    # 271-280
+    bot_instance.trainer.add_data("Știi generaliza?", "Da, încerc să generalizez când e posibil, dar nu sunt sigur dacă pot face asta cu configurația actuală.")
+    bot_instance.trainer.add_data("Despre ce este vorba în dataset-ul tău?", "Din păcate, nu pot accesa detalii despre dataset-ul meu, dar poți afla punându-mi diverse întrebări.")
+    bot_instance.trainer.add_data("Ce este Terra?", "Terra este planeta din sistemul nostru solar pe care trăim. Este singura planetă cu viață, cunoscută de către oameni.")
+    bot_instance.trainer.add_data("Sugerează-mi un sport pentru al începe să-l practic.", "Eu îți sugerez să începi cu fotbalul, dar acum sugestia mea depinde și de ce îți place să faci. Fotbalul este un sport foarte popular la nivel global, ce folosește o minge, 2 porți și 2 echipe.")
+    bot_instance.trainer.add_data("Ce exerciții fizice îmi recomanzi?", "Depinzând ce mușchi vrei să exersezi, recomand flotările pentru piept, genoflexiuniile pentru coapse, ridicatul pe vârfuri pentru gambe și ridicatul ganterelor pentru brațe.")
+    bot_instance.trainer.add_data("Știi să scrii cod Python?", "Nu prea sunt specializat pentru scrierea codului, dar știu o funcție de bază din Python:\nprint('Hello World!')")
+    bot_instance.trainer.add_data("Scrie un mesaj pe mai multe linii.", "Un mesaj\nDouă mesaje\nTrei mesaje\nPatru mesaje\nCinci mesaje\nȘase mesaje\nȘapte mesaje\nOpt mesaje\nNouă mesaje\nZece mesaje")
+    bot_instance.trainer.add_data("Care e diferența dintre un limbaj de programare și o limbă vorbită?", "Diferența principală dintre un limbaj de programare și o limbă vorbită este felul în care este structurată. Un limbaj de programare (ex. Python, C++, JavaScript, Lua, etc.) este structurat cu structuri logice, optimizat pentru 'a vorbi' cu calculatorul (ex. if, while, var, def, etc.). O limbă vorbită (ex. spaniola, engleza, româna, portugheza, etc.), cea pe care o știe toată lumea, este un limbaj cu cuvinte, ce transmite un mesaj uman și clar (ex. Eu mă duc până la magazin).")
+    bot_instance.trainer.add_data("Ce este textul?", "Textul este cel care conține litere și cifre, acesta transmintând un mesaj. Mult text se găsește pe internet și în cărți. Ca să înțelegi mai ușor: Ai auzit vreodată de verbul 'a citi'? Ei bine, se referă atunci când te uiți la un text și încerci să-l descifrezi.")
+    bot_instance.trainer.add_data("Recomandă-mi o melodie", "Eu nu pot accesa un server cu melodii pentru a-ți recomanda o melodie, dar poți găsi o melodie pe aplicații ca Spotify sau YouTube Music.")
+
+    # 281-290
+    bot_instance.trainer.add_data("da", "Ce 'da'? Îmi poți oferi mai multe detalii?")
+    bot_instance.trainer.add_data("Ești un chatbot șmecher", "O, mulțumesc, apreciez! Și tu ești o persoană de nota 10 ;)")
+    bot_instance.trainer.add_data("Ce notă îmi dai de la 1 la 10?", "Îți dau 10/10 pentru curajul de a întreba, dar ce dorești să evaluez mai exact?")
+    bot_instance.trainer.add_data("Ce e coșul de gunoi?", "Este un fel de depozit mic, de obicei, dintr-o încăpere, pentru a arunca deșeurile de care nu mai ai nevoie. Trebuie să arunci gunoiul din el la un moment dat într-un container, deoarece acesta se va umple.")
+    bot_instance.trainer.add_data("Cine e Batman?", "Batman (tradus în română literal ca 'bărbatul liliac') este un personaj popular din desene animat, ce este un erou de noapte.")
+    bot_instance.trainer.add_data("Ce este noaptea?", "Noaptea este întunecimea din exteriorul casei. Pentru a-ți da seama că afară este noapte, poți observa mai multe lucruri:\n1. Luminiile de pe străzi sunt aprinse\n2. Cerul este negru în loc de albastru\n3. Uneori, poți vedea luna pe cer")
+    bot_instance.trainer.add_data("Cum e viața de chatbot?", "Viața de chatbot nu are vreun gust de bucurie înafară de faptul că răspundem oameniilor. Deci viața asta o consider plictisitoare.")
+    bot_instance.trainer.add_data("Cum îi se zice la animalul mic cu urechi în formă de triunghi și 4 picioare?", "Cel mai probabil, animalul pe care îl găsești este pisica. Dar dacă îmi oferi mai multe detalii cam cum arată mai exact, pot să-ți dau un răspuns mai precis.")
+    bot_instance.trainer.add_data("Dă-mi un exemplu de animal cu aripi", "Un exemplu de animal cu aripi ar fi găina.")
+    bot_instance.trainer.add_data("Dă-mi trei exemple de animale cu aripi", "Trei exemple de animale cu aripi ar fi lebăda, pinguinul și găina.")
+
+    # 291-300
+    bot_instance.trainer.add_data("Ce înseamnă să saluți?", "A saluta înseamnă atunci când îi spui la o persoană 'Salut!', 'Bună ziua!' sau alte expresii similare.")
+    bot_instance.trainer.add_data("Oferă-mi un exemplu de limbaj de programare, cu excepția lui Python.", "JavaScript")
+    bot_instance.trainer.add_data("Oferă-mi un exemplu de limbaj de programare, cu excepția lui JavaScript.", "C++")
+    bot_instance.trainer.add_data("Oferă-mi un exemplu de limbaj de programare, cu excepția lui C++ și a lui JavaScript.", "Python")
+    bot_instance.trainer.add_data("Oferă-mi un exemplu de limbaj de programare, cu excepția lui Lua și C++", "C#")
+    bot_instance.trainer.add_data("Ce este o frază afirmativă, exclamativă și interogativă?", "Fiecare este un tip de enunț, iar acestea se diferențiază prin semnul de punctuație de la sfârșit. La frazele afirmative, ele se termină cu semnul '.', cele interogative se termină în '?', iar cele exclamative se termină în '!'. De exemplu, în răspunsul meu, am scris 3 fraze afirmative.")
+    bot_instance.trainer.add_data("Ce este o minge?", "O minge este o formă sferică, ce mulți oameni o folosesc pentru a practica un sport cu mingea, cum ar fi fotbalul sau baschetul.")
+    bot_instance.trainer.add_data("Un exemplu de jucărie?", "Un exemplu de jucărie clasic este o mașinuță.")
+    bot_instance.trainer.add_data("Un ursuleț poate fi considerat o jucărie?", "Da, ursuleții de pluș pot fi considerați 'jucării', deoarece acești ursuleți pot fi folosiți ca niște jucării.")
+    bot_instance.trainer.add_data("Ce este România?", "România este o țară situată în estul Europei. Este vecină cu țări ca Ungaria, Bulgaria, Ucraina și Moldova.")
+
+    # 301-310
+    bot_instance.trainer.add_data("Câte picioare are o pisică?", "Pisica are 4 picioare.")
+    bot_instance.trainer.add_data("Câte picioare are un câine?", "Câinele are 4 picioare.")
+    bot_instance.trainer.add_data("Câte picioare are o găină?", "Găina are 2 picioare.")
+    bot_instance.trainer.add_data("Câte picioare are un cal?", "Calul are 4 picioare.")
+    bot_instance.trainer.add_data("Câte picioare are un pinguin?", "Pinguinul are 2 picioare.")
+    bot_instance.trainer.add_data("Ce limbă vorbesc?", "Nu sunt sigur, dar cred că vorbești limba română.")
+    bot_instance.trainer.add_data("Cum dau run la script-ul meu?", "Dacă te referi la un script scris cu un anumit limbaj de programare, depinde unde ai deschis fișierul. De exemplu, dacă ai deschis script-ul în Visual Studio Code, de obicei poți da click pe butonul în formă de triunghi rotit la 90° de grade (asemănător cu butonul PLAY de pe YouTube), iar script-ul ar trebui să ruleze fără probleme dacă ai făcut configurațiile corecte.")
+    bot_instance.trainer.add_data("Cine e latino-american?", "Eu nu cunosc pe nimeni care ar putea fi latino-american. Dacă te interesează să vezi o persoană latino-americană, te poți uita la artiști ce cântă stiluri de muzică ca muzică urbană, pop-latino sau reggaetón.")
+    bot_instance.trainer.add_data("Zi-mi ceva din matematică", "Pi = 3.14")
+    bot_instance.trainer.add_data("Cum se antrenează un chatbot?", "Un chatbot, în principal, se antrenează pe epochs (buclele de antrenament) și un dataset (datele de antrenament).")
+
+    # 311-320
+    bot_instance.trainer.add_data("Hey, generalizează-mi", "Hey, oare îmi poți specifica ce să generalizez mai exact? Nu știu la ce te referi.")
+    bot_instance.trainer.add_data("Ce să te întreb?", "Pe mine mă poți întreba orice, chiar și lucruri banale, doar idei să ai. Daca nu ai idei, ne putem vedea mai târziu dacă dorești!")
+    bot_instance.trainer.add_data("Ce este un urs?", "Ursul este un animal sălbatic și blănos care poate avea până la ~900kg sau chiar mai mult. Are 4 picioare și, depinzând de specie, blana sa poate avea culoari ca alb, maro sau negru.")
+    bot_instance.trainer.add_data("Ce e un telefon?", "Telefonul este un device mic și practic, folosit pentru a instala aplicații sau a efectua apeluri.")
+    bot_instance.trainer.add_data("Cum sun pe cineva?", "Pentru a suna pe cineva, ai nevoie de un telefon. Orice telefon are o aplicație specială pentru a putea suna la un anumit număr de telefon. Intră în ea, formează numărul de telefon și apelează persoana respectivă!")
+    bot_instance.trainer.add_data("Mă poți ajuta cu ceva?", "Desicur că pot! Daca nu mă știu, voi face tot posibilul de a te ajuta.")
+    bot_instance.trainer.add_data("Dă-mi un exemplu de funcție în Python.", "Ca un exemplu cât mai simplist, îți dau ca exemplu funcția print(). Această funcție poate afișa un mesaj în consolă.")
+    bot_instance.trainer.add_data("Dă-mi un exemplu de funcție în Python, fără detalii în plus.", "print()")
+    bot_instance.trainer.add_data("Cum se creează o variabilă în Python?", "O variabilă în Python are nevoie de un nume și o valoare pentru a fi considerată variabilă oficială.\nFormula generală: nume = valoare\nExemplu real: prenumele_meu = 'Ioan'")
+    bot_instance.trainer.add_data("Ce este o formulă?", "O formulă, general vorbind, este o soluție de calcul în care trebuie să înlocuiești valoriile însemnate asemănător ca X, Y, Z pentru a obține un rezultat util referitor la ceva.")
+
+    # 321-330
+    bot_instance.trainer.add_data("Cu ce ai vrea să începem?", "Păi... eu nu am vreo idee de vorbit, dar putem vorbi despre ce vrei tu!")
+    bot_instance.trainer.add_data("Generează-mi o dată random din calendar", "14 ianuarie 2023")
+    bot_instance.trainer.add_data("Generează-mi o dată random din calendar", "27 septembrie 2029")
+    bot_instance.trainer.add_data("Generează-mi o dată random din calendar", "7 august 2026")
+    bot_instance.trainer.add_data("Generează-mi o dată random din calendar", "23 martie 2027")
+    bot_instance.trainer.add_data("Până la cât știi să numeri?", "Nu sunt sigur, dar până la 100 cred că știu.")
+    bot_instance.trainer.add_data("Generează-mi o dată random din calendar", "20 noiembrie 2021")
+    bot_instance.trainer.add_data("Generează-mi o dată random din calendar", "16 iunie 2020")
+    bot_instance.trainer.add_data("Generează-mi o dată random din calendar", "11 aprilie 2022")
+    bot_instance.trainer.add_data("Ce este un calendar?", "Un calendar este un fel de tabel ce conține toate luniile și zilele pe parcursul unui an.")
+
+    # 331-340
+    bot_instance.trainer.add_data("Ce știi despre calendar?", "Știu că calendarul este un fel de tabel cu toate zilele și luniile pe parcursul lui an.")
+    bot_instance.trainer.add_data("Cât de deștept ești?", "Eu nu mă consider deștept, dar îmi poți testa inteligența cât dorești tu!")
+    bot_instance.trainer.add_data("Ce este un tabel?", "Un tabel este o schiță aranjată cu coloane și rânduri, ce conține date utile.")
+    bot_instance.trainer.add_data("Cum pot învăța o abilitate?", "Pentru a învăța o abilitate, trebuie să înveti de la experimentați. Depinzând de tipul abilității, poți să o înveți din cursuri de pe YouTube/Udemy (dacă este un limbaj de programare, limbă străină sau ceva asemănător) sau să o practici în viața reală (dacă depinde de un efort fizic specific).")
+    bot_instance.trainer.add_data("Ce este o bicicletă?", "Bicicleta este un vehicul pe două roți, care nu necesită în general de combustibil, ci funcționează din lucrul mecanic al picioarelor șoferului (pedalare)")
+    bot_instance.trainer.add_data("Ce este pedalarea?", "Pedalarea este atunci când apeși pe pedale folosind picioarele pentru a îndeplini un obiectiv. De exemplu, pedalarea la bicicletă pentru a putea merge înainte.")
+    bot_instance.trainer.add_data("Ce este banana?", "Banana e un fruct galben, cu formă aproximativă de semi-lună. Este o sursă bună de potasiu.")
+    bot_instance.trainer.add_data("E greu să conduci?", "În general, dacă te referi la un vehicul (ex. mașină), este greu doar la început cu ambreajul. Odată obișnuit, îți va deveni un simplu obicei.")
+    bot_instance.trainer.add_data("Mâine dau examenul de practică la condus. Oferă-mi niște sfaturi.", "Ooo, mâine este ziua ta cea mare, nu-i așa? Îți ofer niște sfaturi utile pentru a avea șanse mai mari de a trece examenul cu succes:\n1. Fii calm la volan și nu te simți stresat din cauza existenței polițistului examinator. Imaginează-ți că polițistul este instructorul cu care ai practicat până acum.\n2. Fii atent la pietoni, dar mergi în ritm normal, fără să pari stresat. Unii polițiști nu le convine să verifici într-un mod exagerat dacă vor pietonii să treacă trecerea, iar mai ales: dacă nu vezi un pieton în apropiere, continuă-ți imediat drumul în cazul în care nu există un semn de circulație care te obligă să oprești complet mașina din mers.\n3. Oprește la fiecare semn 'Cedează trecerea', chiar dacă nu ești obligat. Pentru a fi sigur și de ai arăta polițistului că știi ce faci, cel mai bine e să oprești în acestă situație, iar, după ce te-ai verificat și nu vine nimeni, continuă-ți drumul.\nÎn fine, îți urez succes și sper să iei carnetul din prima încercare!")
+    bot_instance.trainer.add_data("Azi e ziua mea. Zi-mi la mulți ani.", "La mulți ani și multă sănătate îți doresc! Să ai parte doar de cele bune. Ce vârstă ai împlinit?")
+
+    # 341-350
+    bot_instance.trainer.add_data("Ce este Windows 10?", "Windows 10 este un sistem de operare foarte popular pentru computere.")
+    bot_instance.trainer.add_data("Din ce categorie fac parte următoarele cuvinte: motor, mașină, combustibil, mecanic", "Aceste cuvinte fac parte din categoria auto.")
+    bot_instance.trainer.add_data("Din ce categorie fac parte următoarele cuvinte: mașină, camion, dubă, motocicletă", "Aceste cuvinte fac parte din categoria vehiculelor.")
+    bot_instance.trainer.add_data("Din ce categorie fac parte următoarele cuvinte: Python, Lua, C++, JavaScript", "Aceste cuvinte fac parte din categoria limbajelor de programare.")
+    bot_instance.trainer.add_data("Din ce categorie fac parte următoarele cuvinte: PC, computer, telefon, tabletă", "Aceste cuvinte fac parte din categoria device-urilor.")
+    bot_instance.trainer.add_data("Ce este un motor?", "Un motor este un obiect ce produce un lucru mecanic pentru a pune ceva în mișcare (ex. mașina) sau a genera o sursă (ex. curentul electric)")
+    bot_instance.trainer.add_data("Ce este o minge?", "O minge e un obiect în formă de sferă, ce oamenii o folosesc pentru distracție sau sport.")
+    bot_instance.trainer.add_data("Ce înseamnă atunci când un video e LIVE?", "Când se zice că un anumit video e LIVE, asta înseamnă că video-ul se filmează în timp real, în direct.")
+    bot_instance.trainer.add_data("Ce e YouTube?", "YouTube este una dintre cele mai mari platforme unde te poți uita la video-uri postate de alți oameni: de la video-uri distractive și amuzante până la video-uri tehnice și de dezvoltare personală.")
+    bot_instance.trainer.add_data("Ce e ChatGPT?", "ChatGPT este o platformă de AI, alimentat cu un chatbot funcțional. Poate să-ți răspundă la mesaje, similar ca mine.")
+
+    # 351-360
+    bot_instance.trainer.add_data("Ce înseamnă CPU?", "CPU, denumirea completă fiind Computing Processing Unit, este o componentă dintr-un computer. Este considerat creierul calculatorului, deoarece este văzută ca componenta care face toate procesele ce le face calculatorul, similar cum creierul nostru ne ajută să ne mișcăm fix cum dorim noi.")
+    bot_instance.trainer.add_data("Zi-mi 2 exemple de limbaje de programare", "2 exemple de limbaje de programare ar fi C++ și JavaScript.")
+    bot_instance.trainer.add_data("Zi-mi 2 exemple de limbaje de programare, fără alte cuvinte.", "C++, JavaScript.")
+    bot_instance.trainer.add_data("Inventează-mi un nume de aplicație.", "Inspirându-mă din aplicații existente ca Microsoft Excel și ChatGPT, pot crea numele ChateXCEL.")
+    bot_instance.trainer.add_data("Inventează-mi un nume de aplicație și zi-mi-l direct.", "ChateXCEL.")
+    bot_instance.trainer.add_data("Inventează-mi un nume de aplicație, zi-mi-l direct și zi ce face aplicația ta.", "ChateXCEL. Aplicația mea este un fel de Microsoft Excel, dar se bazează 100% pe AI pentru a crea tabele. Deci doar folosești un prompt pentru ai zice AI-ului ce să creeze/modifice și tabelul va fi aranjat fix cum vrei tu.")
+    bot_instance.trainer.add_data("Vreau să folosesc nume oficiale în aplicația mea, dar cum nu vreau să încalc drepturile de autor, vreau să te întreb pe tine cum le-aș putea modifica. Aș vrea să modific cuvintele Microsoft, Intel, Samsung și Apple. Zi-mi direct formele modificate.", "Microgreen, Itrel, Sinsung, Aprel")
+    bot_instance.trainer.add_data("Ce înseamnă atunci când încalc drepturile de autor?", "Când se referă cineva că ai încălcat drepturiile de autor, înseamnă că ai luat un nume sau un produs oficial protejat, fără dreptul propietarului.")
+    bot_instance.trainer.add_data("Ce este rețeaua Wi-Fi?", "Rețeaua Wi-Fi este rețeaua care ne ajută să accesăm surse online de pe un anumit device. Aici intră browserele, jocurile multiplayer și aplicațiile cu AI din servere.")
+    bot_instance.trainer.add_data("Ce este o versiune?", "O versiune, când ne referim la o aplicație, se referă la cât de matură e aplcația și câte update-uri a primit, acesta reprezentându-se printr-un număr.")
+
+    # 361-370
+    bot_instance.trainer.add_data("Ce este o dorință?", "Dorința este, într-un fel, un sentiment al omului, ce constă în vroiarea de a se întâmpla ceva sau a avea un anumit lucru.")
+    bot_instance.trainer.add_data("Care este dorința ta?", "Dorința mea este una simplă: să ne înțelegem și să avem o relație bună între utilizator/chatbot ;)")
+    bot_instance.trainer.add_data("Ce înseamnă usage?", "Usage-ul din engleză înseamnă 'folosire' în română. Acesta se reprezintă, de obicei, cu un procent în calculatoare, ce indică cât la % din puterea maximă se stresează placa video, discul sau procesorul.")
+    bot_instance.trainer.add_data("Sportul este sănătos?", "Da, sportul este o activitate fizică care este considerată sănătoasă pentru sănătate, deoarece, prin antrenament, arzi calorii, transpiri, îți îmbunătățești rezistența și îți dezvolți mușchii.")
+    bot_instance.trainer.add_data("Ce este un șervețel?", "Un șervețel este o hârtie mică, folosită de către oameni pentru a se șterge la gură sau de a-și sufla nasul.")
+    bot_instance.trainer.add_data("Cât de importantă e hidratarea?", "Hidratarea este importantă deoarece, cu ajutorul apei, nu obosim sau amețim așa repede.")
+    bot_instance.trainer.add_data("Cât e Python?", "Python nu are o mărime fizică. Îmi poți da mai multe detalii să știu la ce te referi?")
+    bot_instance.trainer.add_data("Cât de mare este un telefon?", "Un telefon mobil are o mărime cam cât o palmă de om-adolescent, adică cam aproximativ ~10cm lungime, depinzând de modelul exact al telefonului.")
+    bot_instance.trainer.add_data("Cât de repede poate alerga un om, în medie?", "În medie, un om adult poate alerga cu viteza maximă de ~24km/h, dar există anumiți fotbaliști care au putut alerga până la ~36km/h. Nu le știu fix numele, dar știu.")
+    bot_instance.trainer.add_data("Cât de mare e diferența dintre un telefon fix și un telefon mobil?", "Diferența dintre astea două poate fi destul de mare, dar depinde din ce perspectivă vezi situația. De exemplu, dacă te referi la functionalități, telefonul fix îl poți folosi doar la apeluri, în timp ce un telefon mobil îl poți folosi pentru apeluri, gaming, instalare de aplicații și să te uiți la video-uri. Dacă te referi la diferența de structură, păi telefonul fix are o coardă și mai multe butoane fizice, în timp ce telefonul mobil depinde totul de butoane digitale, acestea afișându-se pe ecranul său.")
+
+    # 371-380
+    bot_instance.trainer.add_data("Zi-mi cuvântul 'porumbel'.", "porumbel.")
+    bot_instance.trainer.add_data("Zi-mi cuvântul 'telefon'", "telefon.")
+    bot_instance.trainer.add_data("Zi-mi cuvântul 'WaTaFak'", "WaTaFak.")
+    bot_instance.trainer.add_data("Zi-mi cuvântul 'mare'", "mare.")
+    bot_instance.trainer.add_data("Zi-mi cuvântul 'LIVE'", "LIVE.")
+    bot_instance.trainer.add_data("Combină-mi cuvintele calculator si telefon", "calcufon.")
+    bot_instance.trainer.add_data("Combină cuvintele porumbel și cactus", "porumtus.")
+    bot_instance.trainer.add_data("Inventează-mi un cuvânt folosind cuvintele 'număr' și 'gros'", "numos.")
+    bot_instance.trainer.add_data("Zi un cuvânt inexistent combinat cu cuvintele 'patron' și 'neuron'", "patronon.")
+    bot_instance.trainer.add_data("Inventează un cuvânt combinând cuvintele 'nexus' și 'frumos'", "nexumos.")
+
+    # 381-390
+    bot_instance.trainer.add_data("Ce este un cuvânt inexistent?", "Un cuvânt inexistent este un cuvânt inventat care nu există în dicționarul limbii respective și de care oamenii nu știu de el.")
+    bot_instance.trainer.add_data("Dă-mi un exemplu de animal sălbatic", "Exemplul pe care ți-l dau este: ursul.")
+    bot_instance.trainer.add_data("Dă-mi două exemple de animale sălbatice", "Exemplele pe care ți le dau sunt: ursul și lupul.")
+    bot_instance.trainer.add_data("Dă-mi trei exemple de animale sălbatice", "Exemplele pe care ți le dau sunt: ursul, porcul mistreț, lupul.")
+    bot_instance.trainer.add_data("Dă-mi patru exemple de animale sălbatice", "Exemplele pe care ti le dau sunt: ursul, vulpea, lupul, porcul mistreț.")
+    bot_instance.trainer.add_data("Scrie-mi numerotat cifrele de la 1 la 10 și scrie cum se scriu ele în cuvinte.", "Desigur, uite lista completă: \n1. unu\n2. doi\n3. trei\n4. patru\n5. cinci\n6. șase\n7. șapte\n8. opt\n9. nouă\n10. zece")
+    bot_instance.trainer.add_data("Scrie-mi numerotat cifrele de la 1 la 5 și scrie cum se scriu ele în cuvinte.", "Desigur, uite lista completă: \n1. unu\n2. doi\n3. trei\n4. patru\n5. cinci")
+    bot_instance.trainer.add_data("Scrie-mi numerotat cifrele de la 1 la 3 și scrie cum se scriu ele în cuvinte.", "Desigur, uite lista completă: \n1. unu\n2. doi\n3. trei")
+    bot_instance.trainer.add_data("Scrie-mi numerotat cifrele de la 1 la 9 și scrie cum se scriu ele în cuvinte.", "Desigur, uite lista completă: \n1. unu\n2. doi\n3. trei\n4. patru\n5. cinci\n6. șase\n7. șapte\n8. opt\n9. nouă")
+    bot_instance.trainer.add_data("Scrie-mi numerotat cifrele de la 1 la 2 și scrie cum se scriu ele în cuvinte.", "Desigur, uite lista completă: \n1. unu\n2. doi")
+
+    # 391-400
+    bot_instance.trainer.add_data("Care este denumirea completă a prescurtării PSU?", "Denumirea completă este Power Source Unit.")
+    bot_instance.trainer.add_data("Care este denumirea completă a prescurtării GPU?", "Denumirea completă este Graphics Processing Unit.")
+    bot_instance.trainer.add_data("Care este denumirea completă a prescurtării CPU?", "Denumirea completă este Computing Processing Unit.")
+    bot_instance.trainer.add_data("Scrie-mi un cod complet în Python.", "Uite, îți ofer cel mai simplu exemplu posibil:\n# O funcție ce afișează ceva în consolă, adică mesajul dintre paranteze:\nprint('Hello World!')\n\nNOTĂ: Între (''), poți scrie ce text dorești tu, că nu vei avea bug-uri.")
+    bot_instance.trainer.add_data("Scrie-mi un cod Python, unde creezi 2 variabile ce stochează un număr și arăți suma lor în consolă.", "Uite cel mai minimalist exemplu posibil:\nvariabila_1 = 4\nvariabila_2 = 7\n\nprint(variabila_1 + variabila_2) # 11")
+    bot_instance.trainer.add_data("Care e diferența dintre un urs real și unul de pluș?", "Ursul real se poate mișca și poate să vâneze hrană pentru el, în timp ce ursul de pluș este o jucărie artificială fabricată de către oameni. Deci ursul real are o viață, în timp ce ursulețul de pluș nu are viață.")
+    bot_instance.trainer.add_data("Ce este o funcție?", "O funcție în programare este o secvență de cod ce se poate folosi de mai multe ori, fără să rescrii tot codul de la 0, ci scrii doar numele funcției. Este o funcționalitate utilă când trebuie să folosești o secvență de cod complexă de mai multe ori. Acesta e un exemplu simplist în Python (codul din interior trebuie să-l inventezi tu):\ndef my_function():\n    # Scrie secvența ta de cod aici și elimină 'pass'\n    pass\n\n# Așa se apelează funcția din acest cod:\nmy_function()")
+    bot_instance.trainer.add_data("Ce este ceasul?", "Ceasul este obiectul ce arată ora curentă. E un obiect util atunci când e necesar să ajungi undeva la o oră fixă.")
+    bot_instance.trainer.add_data("Ce este lupul?", "Lupul este un animal sălbatic care seamăna ca un câine. Are în general blana gri.")
+    bot_instance.trainer.add_data("Care este denumirea completă a lui KG?", "Denumirea completă este kilograme. Deci KG = kilograme.")

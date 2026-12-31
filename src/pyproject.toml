@@ -4,16 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyromusa_ai"
-version = "0.11.1"
+version = "0.12.0"
 description = "A lightweight Python framework for creating simple AI chatbots with minimal code."
 authors = [{name = "Mureșan Robert", email = "pyromusa.ai@gmail.com"}]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "numpy>=1.25.0",
+    "numpy>=1.26.4",
     "pandas>=2.1.0",
-    "torch>=1.0.2",
-    "pyrospeak"
+    "torch>=2.5.1",
+    "pyrospeak",
+    "argostranslate>=1.11.0",
+    "matplotlib>=3.10.0"
 ]
 keywords = ["AI", "chatbot", "PyRomusaAI"]
 license = "Apache-2.0"

@@ -5,19 +5,19 @@ PyRomusa AI benchmark:
 
 NOTES:
 - This code was made and put in this repository to test the runtime on your hardware, where the most stressful code is run, where the PyRomusa AI framework is used.
-- This benchmark works 100% with PyRomusa AI version: STABLE v0.4.1 or newer
+- This benchmark works 100% with PyRomusa AI version: STABLE v0.12.0 or newer
 - The chatbot's responses can be completely wrong, illogical, or strange. Ignore them, the more important thing is the runtime of this code.
 - This code can be modified if you wish (e.g. add more training data with the bot.trainer.add_data() function, change the reply engine from 'modern' to 'stable', remove the loading of a specific prepared dataset, etc.)
 """
 
 """
-ModuleError, even if you installed PyRomusa AI via 'pip install ...'?
-Try this line of code instead of the one below (lowercase):
-
-from pyromusa_ai import Chatbot
-"""
+ModuleError, even if you installed PyRomusa AI file-by-file correctly?
+Try this line of code instead of the one below:
 
 from PyRomusa_AI import Chatbot
+"""
+
+from pyromusa_ai import Chatbot
 
 
 bot = Chatbot(chatbot_name="bechmark bot")
@@ -29,6 +29,9 @@ bot.prepared_datasets.romanian.load_prepared_dataset('high')
 bot.prepared_datasets.romanian.load_prepared_dataset('pyromusa-ai-teacher')
 bot.prepared_datasets.romanian.load_prepared_dataset('high-quality-very-low-quantity')
 bot.prepared_datasets.romanian.load_prepared_dataset('high-quality-low-quantity')
+bot.prepared_datasets.romanian.load_prepared_dataset('high-quality-mid-quantity')
+bot.prepared_datasets.romanian.load_prepared_dataset('high-quality-high-quantity')
+bot.prepared_datasets.romanian.load_prepared_dataset('high-quality-very-high-quantity')
 
 # Loading all English prepared datasets
 bot.prepared_datasets.english.load_prepared_dataset('low')

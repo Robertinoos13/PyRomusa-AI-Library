@@ -1,12 +1,15 @@
-<h1 style="text-align: center;"><b>PyRomusa AI 🤖</b></h1>
+<div align="center">
+  <h1><b>PyRomusa AI 🤖</b></h1>
+  <p><i>Write 5 lines of code and the chatbot is yours</i></p>
+</div>
 
-**Have you ever imagined training your own chatbot that doesn't even have any existing vocabulary, 100% with your own examples type question-answer, without requiring very good hardware?** Well, `PyRomusa AI` will give you this possibility!
-
-**`PyRomusa AI`** is a lightweight Python framework for creating simple AI chatbots with minimal code.
-
-
+---
 
 ![PyRomusa AI logo](images/PyRomusa_AI_logo.png)
+
+**Have you ever imagined training your own chatbot that doesn't even have any existing vocabulary, 100% with your own examples type question-answer, without requiring very good hardware and so technical syntax?** Well, `PyRomusa AI` will give you this possibility!
+
+**`PyRomusa AI`** is a lightweight Python framework for creating simple AI chatbots with minimal code.
 
 ---
 ## Quick Navigation 🌐
@@ -65,7 +68,7 @@ Well, just click on the section (the blue text) below that interests you and you
 """
 This code works correctly with the following versions:
 OLD - v0.0.2
-STABLE - v0.1.0, v0.1.1, v0.2.0, v0.3.0, v0.4.0, v0.4.1, v0.4.2, v0.4.3, v0.5.0, v0.6.0, v0.6.1, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.9.0, v0.9.1, v0.10.0, v0.10.1, v0.11.0, v0.11.1
+STABLE - v0.1.0, v0.1.1, v0.2.0, v0.3.0, v0.4.0, v0.4.1, v0.4.2, v0.4.3, v0.5.0, v0.6.0, v0.6.1, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.9.0, v0.9.1, v0.10.0, v0.10.1, v0.11.0, v0.11.1, v0.12.0
 EXPERIMENTAL - v001, v002, v003
 """
 
@@ -121,25 +124,83 @@ Look at this table:
 ---
 
 ## Why should I use `PyRomusa AI`? 🤔
-### 1. Framework with a single goal: **creating chatbots from scratch**
-- It is a framework optimized only for creating chatbots from scratch, with your own input-output training examples.
-- It has functions specifically for creating a chatbot, without unnecessary functions
 
-### 2. It is a small and new python framework
-- Not much is known about this framework yet, and since it is a young framework, it receives regular updates. Any feedback and suggestions [sent via email or TikTok](#contact-me-) are welcome!
+### **1. One Goal Framework: Chatbots** 🤖
 
-### 3. A fast framework
-- The response generation time + training time in a single code run are generally much shorter than other major frameworks (`Chatbot()` object).
+![Much chatbots](images/much_chatbot_instances.png)
 
-- **Want to see the real speed of the framework? Try the [`🐍 benchmark.py`](https://github.com/Robertinoos13/PyRomusa-AI-Library/blob/main/benchmark.py) script**: It creates an instance of a chatbot (`Chatbot()` object), loads all available datasets, starts training, and responds to 10 prompts using the `modern` reply engine (works on PyRomusa AI STABLE v0.4.1 or newer).
+- A single objective means that the syntax is streamlined specifically for that goal: there is no superfluous functionality, every feature serves a purpose, which makes learning to develop chatbots much easier, all while still writing code.
 
-### 4. A framework a little... different from others
-- **`PyRomusa AI` comes with some more special concepts**: _[Reply Engines](#about-reply-engines) and [Prepared Datasets](#about-prepared-datasets-️)_
-- It does not use some concepts from traditional AI, such as loss functions or hidden layers (`Chatbot()` object)
+---
 
-### 5. Focused on being easy to learn and use
-- The syntax of this framework has been made as easy and logical as possible.
-- Even though [the learning resources for this framework](#1-what-methods-do-i-have-to-learn-to-use-pyromusa-ai), available in February 2026, are not very advanced and detailed, at least they are diversified directly by the creator.
+### **2. Your Chatbot, Your Rules** 👑
+
+![Chatbot with a future](images/chatbot_with_future_code.png)
+- Are you the one creating the chatbot? If so, you are free to modify its architecture (`RealChatbot()`), name, description, training data, training configuration, and response generation parameters. Once the chatbot is ready, you can do whatever you like with it: integrate it into an application or platform, commercialize it, or simply use it for testing purposes, or even as a 100% offline personal assistant. If the chatbot is actually going to be used for commercial purposes or in a public application/platform, you can leave the name of the library used to create it; this would help make `PyRomusa AI` a popular tool for Python on a global scale.
+
+---
+
+### **3. Analyze & Develop a Better Chatbot** 📊
+
+![Analyze for a better chatbot (examples)](images/analysing_data_examples.jpeg)
+
+- Access useful information regarding the dataset, architecture, training/generating time, or training process, consider the implications of this data, and optimize your chatbot for maximum performance in relation to your specific goal.
+
+---
+ 
+### **4. Faster Than Never** ⚡
+
+![Only 5 lines to create a chatbot](images/only_5_lines_chatbot.png)
+
+- The syntax of `PyRomusa AI` is so simple that you can create your first fully functional chatbot using just 5 lines of Python code. It is fast not only due to its simplified syntax, but also because the `Chatbot()` class is highly accommodating of modest hardware, making PyRomusa AI accessible to a wider range of chatbot development enthusiasts.
+
+---
+
+### **5. Own Training Data** 📝
+
+![Training Examples Types](images/qa_and_raw_text_training_examples_types.png)
+
+- Write your own training data, primarily in a Q&A format. You can also add raw text as training examples within the `RealChatbot()` chatbot, or even create your own dataset structure if you don't like the default one. In these examples, you can include whatever you want: general knowledge questions, jokes, suggestions, or even swear words.
+
+---
+
+### **6. More Options, More Chatbots** 👉
+
+![Analyze for a better chatbot (examples)](images/two_different_chatbots.png)
+
+- `PyRomusa AI` gives you access... not just to one chatbot architecture, but to several: `RealChatbot()` for when you need a high-potential, generalized solution, and `Chatbot()` for when you need speed on your outdated hardware.
+
+---
+
+### **7. No Depending by Cloud, so 100% OFFLINE** 🗄️
+
+![A real source code part of training loop](images/real_training_source_code_part.png)
+
+- PyRomusa AI’s `Chatbot()` and `RealChatbot()` are trained entirely on your own hardware, and their core features do not require an internet connection (with the exception of the text-to-speech technology). What is 100% offline, your usage data is never shared with anyone and will never leave your local disk.
+
+---
+
+### **8. Dozens of Possible Experiments** 🧪
+
+![9999 epochs experiment](images/9999_epochs_experiment.png)
+
+- This framework allows for a variety of experiments—from creating a dataset containing the wildest training examples to training `RealChatbot()` for 9,999 epochs and measuring the time it takes. You can also modify the parameters of the generation function (`bot.reply_at()`) to produce responses that are stranger, more censored, poorer in quality, or more precise.
+
+---
+
+### **9. Load a Dataset... _or no?_** 📦
+
+![Loading two prepared datasets from 2 different languages](images/prepared_datasets_romanian_and_english.png)
+
+- Optionally, you can make use of prepared datasets, available directly within the `PyRomusa AI`'s offline source code, when you want a knowledge base that makes it appear as though your chatbot is truly learning from your custom examples, or simply because you don't feel like creating custom training data yourself.
+
+---
+
+### **10. _"Days since I last created a new chatbot: 0"_** 📆
+
+![Only 5 lines to create a chatbot & save](images/only_5_lines_chatbot_and_save.png)
+
+- `PyRomusa AI` features a highly simplified syntax, requiring as few as 5 lines of code for a fully functional setup. By simply adjusting a few parameters from your code each time you run the code, you can create dozens of them in a single day, furthermore, by primarily utilizing `Chatbot()`, you significantly reduce execution time, thereby speeding up the entire process. All you need is time, motivation, and a sufficient amount of training data. While you have a functional hardware, `PyRomusa AI` is infinite and 100% free
 ---
 ## `RealChatbot()` vs `Chatbot()`
 
@@ -310,6 +371,8 @@ Each version folder contains:
 
 `📄CHANGELOG.md` - This file contains all the updates made to `PyRomusa AI` over time: from its launch to the latest versions. A useful file if you like to see its evolution.
 
+`📁tests/` - A folder containing scripts that use `pyromusa_ai` in combination with `pytest`, which are run prior to publishing the new update of `PyRomusa AI` itself to PyPI.
+
 ---
 
 ## Version Types Explained
@@ -364,9 +427,12 @@ print(bot.reply_at(prompt="Salut!"))
 |**Default Romanian Dataset: LOW-END**|3625|250|'low'|Romanian|Critically Low|No Effort|No Effort|NO ❌|**BETA v0.0.1** or newer|
 |**Default Romanian Dataset: MID-RANGE**|8242|500|'mid'|Romanian|Critically Low|No Effort|No Effort|NO ❌|**BETA v0.0.1** or newer|
 |**Default Romanian Dataset: HIGH-END**|11581|1000|'high'|Romanian|Critically Low|No Effort|No Effort|NO ❌|**BETA v0.0.1** or newer|
-|**High Quality, Very Low Quantity Romanian Dataset**|496|50|'high-quality-very-low-quantity'|Romanian|Very High|Very Low|No Effort|MAYBE ❔|**STABLE v0.1.1** or newer|
-|**High Quality, Low Quantity Romanian Dataset**|874|100|'high-quality-low-quantity'|Romanian|High|Very Low|No Effort|MAYBE ❔|**EXPERIMENTAL v001** or newer|
-|**Teacher for PyRomusa AI**|_397_ - _1722_|_110_ - _560_|'pyromusa-ai-teacher'|Romanian|Very High|High|No Effort|YES 👍|**STABLE v0.2.0** or newer|
+|**High Quality, Very Low Quantity Romanian Dataset**|496-1695|50-200|'high-quality-very-low-quantity'|Romanian|High|Very Low|Critically Low|NO ❌|**STABLE v0.1.1** or newer|
+|**High Quality, Low Quantity Romanian Dataset**|874-3164|100-400|'high-quality-low-quantity'|Romanian|High|Very Low|Very Low|NO ❌|**EXPERIMENTAL v001** or newer|
+|**High Quality, Mid Quantity Romanian Dataset**|4183|600|'high-quality-mid-quantity'|Romanian|High|Very Low|Low|NO ❌|**STABLE v0.12.0** or newer|
+|**High Quality, High Quantity Romanian Dataset**|5104|800|'high-quality-high-quantity'|Romanian|Very High|Low|Low|NO ❌|**STABLE v0.12.0** or newer|
+|**High Quality, Very High Quantity Romanian Dataset**|6869|1000|'high-quality-high-quantity'|Romanian|High|Low|Low|NO ❌|**STABLE v0.12.0** or newer|
+|**Teacher for PyRomusa AI**|_397_ - _1737_|_110_ - _570_|'pyromusa-ai-teacher'|Romanian|Very High|High|No Effort|YES 👍|**STABLE v0.2.0** or newer|
 |**Default English Dataset: LOW-END**|949|250|'low'|English|No Effort|Balanced|No Effort|NO ❌|**STABLE v0.4.1** or newer|
 |**Default English Dataset: MID-RANGE**|1713|500|'mid'|English|No Effort|Balanced|No Effort|NO ❌|**STABLE v0.4.1** or newer|
 |**Default English Dataset: HIGH-END**|3100|1000|'high'|English|No Effort|Balanced|No Effort|NO ❌|**STABLE v0.4.1** or newer|
@@ -535,6 +601,8 @@ At the moment, these PyRomusa AI learning options are quite limited, but you hav
 |`pandas`|To create tables (dataframes) for some functions in `bot.helper. ...`|[pandas](https://github.com/pandas-dev/pandas)|
 |`pyrospeak`|For talking chatbots (TTS transformation)|[PyroSpeak-Library](https://github.com/Robertinoos13/PyroSpeak-Library)|
 |`pytorch`|For main technology of the `RealChatbot()` object|[pytorch](https://github.com/pytorch/pytorch)|
+|`matplotlib`|For creating a graph showing the evolution of the training/validation loss after training process|[matplotlib](https://github.com/matplotlib/matplotlib)|
+|`argostranslate`|For the translation of the input and output of the `bot.reply_at()` function|[argos-translate](https://github.com/argosopentech/argos-translate)|
 
 <br>
 

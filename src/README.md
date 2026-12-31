@@ -1,7 +1,7 @@
-# `PyRomusa AI` — v0.11.1 🤖
+# `PyRomusa AI` — v0.12.0 🤖
 
 - **Version type:** STABLE
-- **Release date:** 2026-12-01
+- **Release date:** 2027-01-01
 
 ---
 
@@ -29,31 +29,17 @@ What makes it different:
 
 ## Files Included
 
-### General structure (exactly this structure will be found if you search in `📁all versions` of this repository):
-```
-|-📁PyRomusa_AI - vX.Y.Z/
-|----📄README.md
-|
-|----📁PyRomusa_AI/
-|-------- 🐍PyRomusa_AI.py
-|-------- 🐍errors.py
-|
-|-------- 📁Datasets/
-|------------ more Python files...
-|
-|-------- 📁Reply_Engines/
-|------------ more Python files...
-```
+### General structure:
 
 <br>
 
-### More exact structure (if you search in the `📁src` folder):
 ```
 |- 📁src/
 |--- ⚙️pyproject.toml
 |--- 📄README.md
 ├─── 📁pyromusa_ai/
-    |--- 🐍core.py
+    |--- 🐍Chatbot.py
+    |--- 🐍RealChatbot.py
     |--- 🐍__init__.py
     |--- 🐍errors.py
     ├─── 📁Datasets
@@ -65,14 +51,16 @@ What makes it different:
 ### Where:
 |File/Folder name|Description|
 |:-:|:--|
-|`📁PyRomusa_AI - vX.Y.Z` , `📁src/`|The main folder containing everything for that version of the framework (full framework code + `📄README.md`)|
+|`📁src/`, `📁PyRomusa_AI - vX.Y.Z`|The main folder containing everything for that version of the framework (full framework code + `📄README.md`)|
 |`📄README.md`|Documentation for this specific version |
 |`📁PyRomusa_AI/` , `📁pyromusa_ai/`|The secondary folder, which only has all the code that contributes to the 100% functional `PyRomusa AI`|
-|`🐍PyRomusa_AI.py` , `🐍core.py`|The main/core code of `PyRomusa AI`|
-|`📁Datasets/`|Folder with some optional code for the main framework code (`🐍PyRomusa_AI.py`) for ready-made data to train your chatbot|
+|`🐍Chatbot.py`|The source-code of the lightweight chatbot type of `PyRomusa AI`|
+|`🐍RealChatbot.py`|The source-code of the highweight chatbot type of `PyRomusa AI`|
+|`📁Datasets/`|Folder with some optional code (but useful) for `Chatbot.py🐍`/`RealChatbot.py🐍` for ready-made data to train your chatbot|
 |`⚙️pyproject.toml`|A very important file to be able to install with pip install, but completely useless if you install `PyRomusa AI` manually|
 |`🐍errors.py`|A new file from 0.6.0, here you find different types of errors that you can catch in `PyRomusa AI`|
-|`📁Reply_Engines/`|The folder containing the most important lines of code for the main goal of `PyRomusa AI`. These lines of code are mandatory for generating responses based on a prompt.|
+|`📁Reply_Engines/`|The folder containing the most important lines of code for the main goal of `PyRomusa AI`. These lines of code are mandatory for generating responses based on a prompt if you use `Chatbot()` object.|
+|`🐍__init__.py`|A important Python file for any Python package|
 
 
 
@@ -80,29 +68,43 @@ What makes it different:
 
 ## What's New
 
-- **_|`RealChatbot()` object|_ More optimizers, more options:** For greater flexibility and an increased capacity to experiment, I have added new optimizers from the `PyTorch` ecosystem—specifically, [`RAdam`](https://docs.pytorch.org/docs/2.15/generated/torch.optim.RAdam.html) and [`Adafactor`](https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adafactor.html).
+- **_|`RealChatbot()` object|_ Added Validation Loss:** To gain more insight into the chatbot, you can view the Validation Loss during training by using the `show_eval_loss` parameter in the `bot.trainer.start()` function (set it to `True`).
 
-- **_|`RealChatbot()` object|_ Now, training begins at step 1 instead of step 0:** Since it seemed odd that the training started from step 0, it now begins at step 1, so that the steps are counted correctly.
+- **_|`RealChatbot()` object|_ Loss Graphic Process:** The `show_graph_loss` parameter has been added to the `bot.trainer.start()` function, allowing for the display of a visual graph that shows how the training/validation loss has evolved over time.
 
-- **_|`RealChatbot()` object|_ The default values ​​for the main training parameters have changed:** Previously, in the `bot.trainer.start()` function, the `epochs` parameter was set to 100, and `show_loss_every_x_epochs` was set to 10. Since these values ​​seemed somewhat high for typical training requirements, I lowered them—setting `epochs=10` and `show_loss_every_x_epochs=1`—thereby reducing the need for manual parameter adjustments.
+- **_|`RealChatbot()` object|_ The version in which the chatbot was created, saved directly into `.pt` files:** The version of `PyRomusa AI` used to create the chatbot is saved within the `.pt` files, making it always possible to determine whether a file is still compatible with the version you currently have.
 
-- **_|`Chatbot()` object|_ Changed the default `chatbot_name` value:** To match the default name in `RealChatbot()`, I changed `ChatBot` -> `Chatbot`.
+- **_|`RealChatbot()` object|_ Numbers of parameters visible on `bot.show_basic_specs()`:** Using the function that displays useful information about the chatbot, you can also see its current number of parameters.
 
-- **_|`Chatbot()` object|_ Incorrect values ​​after reset:** When the `bot.reset()` function was called, the chatbot's name and description were an empty string. Now, following a reset, these default values ​​are correctly set.
+- **_|`RealChatbot()` object|_ More parameters to influence the generated response, `top_p` and `top_k`:** Optimize your chatbot's generated responses by using the `top_k` parameter to select a specific number of top tokens, while using `top_p` to set a minimum probability threshold.
 
-- **_|`Chatbot()` object|_ Optional timer for response generation + training:** For those who are curious, you can measure the generation/training time directly in seconds by simply changing the value of the `show_total_time_of_generating_when_ends`/`show_total_time_of_training_when_ends` parameter from `False` to `True`.
+- **_|`RealChatbot()` object|_ More datasets available for `Romanian High Quality ...`:** Starting with this version, `Mid Quantity`, `High Quantity`, and `Very High Quantity` options will be available for the Romanian language, providing a wider selection of prepared datasets.
 
-- **_|`RealChatbot()` object|_ The ability to see the number of parameters before starting training:** For greater flexibility, you can call the `bot.show_number_of_parameters()` function even without prior training; however, performing the training step beforehand remains important (since the vocabulary acquired during training can cause the number of parameters to increase significantly).
+- **Translator option in `reply_at()` function:** Don't speak the language the chatbot was trained on? Well, with this new feature, you can translate your prompt into the chatbot's language, and have the chatbot's response translated back into your own language. Compared to the previous version, you now have more freedom to upload any prepared datasets you like!
 
-- **_|`RealChatbot()` object|_ Optional timer when generating a response:** Just as a training timer was added in the previous version, this system is now also available for the `bot.reply_at()` function, enabled via the `show_total_time_of_generating_when_ends` parameter.
+- **Flexible training data selector when loading a prepared dataset:** Now, from a prepared dataset, you can load—on demand—a specific number of training examples, which can be selected randomly, or taken from the beginning or the end of the dataset.
 
-- **_|`RealChatbot()` object|_ Default tokenizer changed:** Previously, the `char-level` tokenizer was the default, but it has been switched to a `semiwords-level` tokenizer. This is because the `char-level` approach requires more training time, greater computational capacity, and a larger number of training examples to learn how to write even a few words with 100% accuracy. Now, with the `semiwords-level` tokenizer, the chatbot will train faster and can learn to produce accurate output using fewer training examples.
+- **`__version__` on `__init__.py`:** A useful variable for determining, directly via code, which version you are currently using.
 
-- **_|`RealChatbot()` object|_ More keywords available for choosing a specific tokenizer type:** Perhaps you are accustomed to writing words in the plural or singular, or maybe you are used to using uppercase, lowercase, or even a mix of both. Well, now, even if you make a tiny—practically negligible—typo, the `tokenizer_type` parameter will still understand you.
+- **New functions, `bot.utils.search_in_vocabulary_for()`, `bot.utils.is_on_vocabulary()` and `bot.utils.translate()`:** A new branch (`utils`)—yet another category of functions. In general, this branch contains functions that simplify your work on your chatbot when it comes to accessing information. The first functions in this branch are `bot.utils.search_in_vocabulary_for()`, `bot.utils.is_on_vocabulary()`, and `bot.utils.translate()`.
 
-- **Specific structure for the information output upon loading a dataset:** For greater clarity—so you know the source of each output—I have added a specific structure (`[DATASET LOADER] ...`) when you attempt to load a dataset using the `bot.prepared_datasets. ...` function.
+- **_|`RealChatbot()` object|_ Fallback messages if the prompt is directly a token from dataset structure:** A small system has been implemented within the Transformer-based model: if the `prompt` parameter in `bot.reply_at()` contains a specific token from the dataset, a fallback message is automatically returned, ensuring that such dataset-specific tokens are not displayed. This system is enabled by default but can be disabled via the `auto_fallback_if_token` parameter.
+
+- **_|`RealChatbot()` object|_ Modified text structure when prints loss process while training:** Before the key data in this output, a parenthetical note has been added to indicate that this is a training process; it now looks something like this: `[TRAINING...] Step 1 | Training Loss: 0.000`, as opposed to `Step 1 | Average Loss 0.000`.
 
 - **Update to the Romanian language dataset, 'Teacher for PyRomusa AI':** It has been added more training examples to be able to answer more prompts. It is now a better dataset than in the previous version.
+
+- **Update to the Romanian language datasets, 'High Quality, Very Low Quantity'/'High Quality, Low Quantity':** It has been added more training examples to be able to answer more prompts. They are now better datasets than in the previous version.
+
+- **Improved generating/training timer text:** The output format of the timers from training/generating has been slightly changed for improved clarity.
+
+- **`Chatbot()` and `RealChatbot()`, in two different files:** To ensure the code is better organized and easier to follow, the code for the two types of chatbots has been separated.
+
+- **_|`RealChatbot()` object|_ Greater compatibility when loading a `.pt` file:** To make this version and future versions more compatible with `.pt` files created in older versions, we have improved the `bot.storage.load_from_file()` function, allowing you to load a chatbot created a long time ago without encountering errors.
+
+- **_|`RealChatbot()` object|_ Added `bot.reply_with_audio()` function:** Just as in `Chatbot()`, the function that also generates audio is incorporated into `RealChatbot()`.
+
+- **_|`RealChatbot()` object|_ Changed language when you get a `FileNotFoundError`:** Previously, this error message appeared in Romanian, but now it is in English, so that a larger group of people can understand why the error occurred.
 
 ---
 
@@ -158,10 +160,7 @@ from pyromusa_ai import Chatbot
 
 ### b) If you installed manually from this repository, preserving file names, from `📁all versions` folder:
 ```python
-from PyRomusa_AI import Chatbot # If your code is located in the same folder as 🐍PyRomusa_AI.py
+from PyRomusa_AI import Chatbot # If your code is located in the same folder as 📁PyRomusa_AI (`🐍__init__.py` EXIST in 📁PyRomusa_AI)
 ```
 
-or
-```python
-from PyRomusa_AI.PyRomusa_AI import Chatbot # If your code is in the same folder as the folder that has all the resources for PyRomusa AI (📁PyRomusa_AI)
-```
+> If `🐍__init__.py` not exists, then make sure to add it with the appropriate content. Contact pyromusa.ai@gmail.com if you have trouble

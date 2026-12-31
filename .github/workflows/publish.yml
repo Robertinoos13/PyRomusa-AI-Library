@@ -2,48 +2,126 @@ name: Publish PyRomusa AI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  publish:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      id-token: write
-
-    defaults:
-      run:
-        working-directory: src
-
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
+          python-version: ${{ matrix.python-version }}
 
-      - name: Install build tools
+      - name: Install PortAudio (requested by PyAudio)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y portaudio19-dev
+
+      - name: Install the library and PyTest
         run: |
           python -m pip install --upgrade pip
-          pip install build twine
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install ./src pytest
 
-      - name: Build package
-        run: python -m build
+      - name: Running the tests
+        run: python -m pytest tests -v
 
-      - name: Check package
-        run: python -m twine check dist/*
+  build:
+    name: Building the package
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      is_new: ${{ steps.check.outputs.is_new }}
+    steps:
+      - uses: actions/checkout@v7
 
-      - name: Copy distributions
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check if the version is new
+        id: check
         run: |
-          mkdir -p ../dist
-          cp dist/* ../dist/
+          VERSION=$(python -c "import tomllib; print(tomllib.load(open('src/pyproject.toml','rb'))['project']['version'])")
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://pypi.org/pypi/pyromusa_ai/$VERSION/json")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "$STATUS" = "404" ]; then
+            echo "is_new=true" >> "$GITHUB_OUTPUT"
+            echo "Versiunea $VERSION este nouă și va fi publicată."
+          elif [ "$STATUS" = "200" ]; then
+            echo "is_new=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Versiunea $VERSION există deja pe PyPI. Nu public nimic."
+          else
+            echo "::error::PyPI a răspuns cu codul $STATUS. Rulează din nou."
+            exit 1
+          fi
 
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Build and check
+        if: steps.check.outputs.is_new == 'true'
+        run: |
+          pip install build twine
+          python -m build src --outdir dist
+          python -m twine check dist/*
+
+      - uses: actions/upload-artifact@v7
+        if: steps.check.outputs.is_new == 'true'
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish on PyPI
+    needs: build
+    if: needs.build.outputs.is_new == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  release:
+    name: Create GitHub Release
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Create the Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "v$VERSION" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "PyRomusa AI $VERSION" \
+            --generate-notes

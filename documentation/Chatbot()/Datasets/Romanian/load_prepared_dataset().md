@@ -9,10 +9,12 @@ Upload a prepared dataset in Romanian, ready with training examples. This is a u
 |name|description|default value|
 |:---:|:---|:--:|
 |`dataset_name`|It may contain an access keyword for a prepared dataset, allowing a specific dataset to be loaded from the available ones (e.g., `'low'`, `'mid'`, `'high'`, etc.).|`str`|
+|`number_of_examples_to_select`|Specify an exact number of training examples from the relevant prepared dataset that you wish to upload to your chatbot.|`None` (needs a integer if you modify)|
+|`selector_style`|Specify how training examples should be selected (options accepted: `"random"`, `"first"`, `"last"`)|`"random"`|
 
 ## Returns
 
-no return value excepted (only a saved file on your disk)
+no return value excepted
 
 ## Codes examples
 
@@ -41,6 +43,6 @@ while True:
 
 ---
 
-_**last updated for `PyRomusa AI` version:** 0.10.1_
+_**last updated for `PyRomusa AI` version:** 0.12.0_
 
 _(Keep in mind: an older version means this documentation is more likely not to be 100% accurate for the latest available version.)_
